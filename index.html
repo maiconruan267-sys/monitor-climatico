@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Monitor Climático Sul — Inteligência Operacional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
 :root{
   --bg:#eef2f7;--panel:#fff;--ink:#0f1b2d;--muted:#64748b;--line:#dbe3ee;
@@ -1517,7 +1520,139 @@ input,select{outline:none!important;transition:border-color .15s,box-shadow .15s
 .city-registration{padding:24px}.city-registration p{line-height:1.65}.registration-grid{display:grid;grid-template-columns:2fr .7fr 1fr 1fr;gap:16px;margin:22px 0 12px}.registration-help{color:#64748b;font-size:13px;max-width:900px}#registrationStatus{margin-top:14px;font-weight:600}.city-registration th,.city-registration td{text-align:left;padding:12px}
 @media(max-width:800px){.professional-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}.registration-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.registration-grid{grid-template-columns:1fr}}
-</style></head>
+</style>
+<style id="redesign-etapa-1">
+/* ==========================================================
+   Redesign — etapa 1: cabeçalho, tipografia, filtros,
+   gráfico de temperatura e bloco "Por estado" (Visão executiva)
+   ========================================================== */
+:root{--font:Inter,"Segoe UI",Roboto,Arial,sans-serif;--label:#4f647b;--caption:#6a7d92}
+body{font-family:var(--font)!important;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit}
+
+/* Tipografia: sem fonte monoespaçada no cabeçalho, nas abas, nos filtros e na Visão executiva */
+.professional-header *,.professional-tabs *,.executive-filter-card *,#tabSummary *{font-family:inherit!important}
+.professional-header,.executive-filter-card,#tabSummary{font-variant-numeric:tabular-nums}
+
+/* Cabeçalho compacto */
+.professional-header{gap:16px!important;padding:2px 2px 14px!important}
+.professional-brand{gap:12px!important}
+.professional-header .weather-mark{width:42px!important;height:42px!important;flex-basis:42px!important;border-radius:12px!important;box-shadow:0 6px 16px rgba(23,105,224,.2)!important}
+.professional-header .weather-mark svg{width:26px;height:26px}
+.professional-copy{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:14px;row-gap:2px}
+.professional-header h1{margin:0!important;font-size:24px!important;font-weight:800;letter-spacing:-.025em!important}
+.header-subtitle{margin:0!important;font-size:13px!important;color:var(--caption)!important}
+.header-status-panel{max-width:none!important}
+.professional-header .meta{display:inline-flex!important;align-items:center;gap:8px;min-height:32px;padding:6px 12px!important;border:1px solid #d9e4f0!important;border-radius:999px;background:#fff!important;font:500 12px/1.3 var(--font)!important;color:var(--label)!important;white-space:nowrap}
+.professional-header .meta::before{display:block!important;content:"";flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:#20a47a;box-shadow:0 0 0 3px rgba(32,164,122,.14)}
+.professional-header .meta b{font-weight:650;color:var(--ink)}
+.professional-header .meta.stale{border-color:#fcd9a8!important;background:#fffaf2!important;white-space:normal}
+.professional-header .meta.stale::before{background:#d97706;box-shadow:0 0 0 3px rgba(217,119,6,.15)}
+.professional-header .meta strong{color:#b45309;font-weight:650}
+@media(max-width:700px){.header-status-panel{display:flex!important}.professional-header{gap:10px!important}.professional-header h1{font-size:22px!important}.professional-header .meta{white-space:normal}}
+
+/* Abas */
+.professional-tabs{margin-bottom:14px!important}
+.professional-tabs .app-tab>span:last-child{font-size:14px;font-weight:650}
+.professional-tabs .app-tab small{margin-top:2px;font-size:11px!important;font-weight:500;letter-spacing:0!important;text-transform:none!important;opacity:.78}
+
+/* Filtros em uma barra */
+.executive-filter-card{margin-bottom:16px!important;border-radius:14px!important}
+#summaryFilters{display:flex!important;flex-wrap:wrap!important;align-items:flex-end!important;gap:10px 12px!important;padding:12px 16px 14px!important}
+#summaryFilters>.control{flex:0 0 auto}
+#summaryFilters>.control:first-child{width:92px}
+#summaryFilters>.control.num{width:118px}
+#summaryFilters>.control.wide{width:140px}
+#summaryFilters>.control.period{width:200px}
+#summaryFilters>.city-control{flex:1 1 220px!important;width:auto!important;min-width:200px}
+#summaryFilters .control>label,#summaryFilters .city-control>label{display:block!important;min-height:0!important;margin:0 0 5px!important;font:600 12px/1.25 var(--font)!important;letter-spacing:0!important;text-transform:none!important;color:var(--label)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#summaryFilters input,#summaryFilters select{font-size:14px!important}
+.input-unit{position:relative}
+.input-unit>input{padding-right:36px!important}
+.input-unit>span{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:12px;color:#7b8ea4;pointer-events:none}
+#summaryFilters .city-apply-wrap{flex:0 0 auto;align-self:flex-end;height:auto!important;padding-top:0!important}
+#summaryFilters .city-apply{min-width:140px;height:38px!important;padding:0 18px!important;font:600 14px var(--font)!important;white-space:nowrap}
+#summaryFilters .city-apply:disabled{background:#f1f5f9!important;border-color:#d6e0eb!important;color:#6a7d92!important;opacity:1}
+#summaryFilters .city-apply:not(:disabled){background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
+@media(max-width:700px){
+  #summaryFilters>.control,#summaryFilters>.control.num,#summaryFilters>.control.wide,#summaryFilters>.control.period{flex:1 1 calc(50% - 6px)!important;width:auto!important;min-width:0}
+  #summaryFilters>.city-control,#summaryFilters .city-apply-wrap{flex:1 1 100%!important}
+  #summaryFilters .city-apply{width:100%}
+  #summaryFilters>.control.wide{flex:1 1 calc(40% - 6px)!important}
+  #summaryFilters>.control.period{flex:1 1 calc(60% - 6px)!important}
+  .professional-tabs .app-tab{flex:1 1 calc(50% - 8px)!important;min-width:0!important;padding:8px 10px!important}
+  .professional-tabs .app-tab{justify-content:flex-start!important;text-align:left}
+  .professional-tabs .app-tab>span:last-child{font-size:13px;align-items:flex-start!important;text-align:left}
+  .professional-tabs .app-tab small{display:none!important}
+}
+
+/* Títulos e textos de apoio */
+.section-kicker{font:600 11px/1.3 var(--font)!important;letter-spacing:.06em!important;color:#5578a3!important}
+.summary-heading p{font-size:13px!important}
+.summary-period-badge{font:600 12px var(--font)!important;color:var(--label)!important}
+#tabSummary .section h2{font-size:13px!important;letter-spacing:.02em!important;color:#2b4562!important}
+#tabSummary .section h2 span{font-size:12px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important}
+.dashboard-card-head h3{font-size:16px!important}
+.card-head-note{font-size:12px;color:var(--caption);text-align:right}
+
+/* Indicadores */
+.professional-kpis .kpi .lbl{font:600 11px/1.3 var(--font)!important;letter-spacing:.05em!important}
+.professional-kpis .kpi .cap{font:500 12px/1.35 var(--font)!important;color:var(--caption)!important}
+.professional-kpis .kpi .val small{font-size:14px}
+
+/* Gráfico de temperatura e chuva */
+.chart-legend{gap:14px!important;font-size:12px!important;color:var(--caption)!important}
+.chart-box{min-height:0!important;padding:10px 14px 6px!important}
+.chart-box svg{width:100%!important;height:auto!important;min-height:0!important;overflow:visible}
+.chart-axis{fill:var(--caption);font-size:12px!important}
+.chart-axis-today{fill:var(--ink)!important;font-weight:700}
+.chart-forecast-band{fill:#eef4fc}
+.chart-zone{fill:#6a7d92;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.chart-today{stroke:#0b2545;stroke-width:1.5;stroke-dasharray:4 4;opacity:.65}
+.chart-line-min,.chart-line-max{stroke-width:2.5!important;stroke-linejoin:round;stroke-linecap:round}
+.chart-rain-bar{fill:rgba(12,151,196,.28)!important}
+
+/* Bloco "Por estado" */
+.state-chart{padding:4px 16px 12px!important}
+.state-row{padding:12px 0!important}
+.state-row-head b{font-size:15px!important}
+.state-row-head span{font:500 12px var(--font)!important;color:var(--caption)!important;text-align:right}
+.state-bar-group{gap:7px!important}
+.state-bar{grid-template-columns:84px minmax(0,1fr) 42px 92px!important;gap:10px!important;font-size:12px!important;color:var(--label)!important}
+.state-bar-track{height:8px!important}
+.state-bar strong{font-size:13px;font-weight:700;color:var(--ink);text-align:right;white-space:nowrap}
+.state-bar em{font-size:12px;font-style:normal;color:#7b8ea4;text-align:right;white-space:nowrap}
+
+/* Distribuição dos sinais e destaques */
+.event-list{gap:10px!important}
+.event-list-row{font-size:13px!important}.event-list-row b{font-size:13px!important}
+.insight-label{font:600 11px/1.3 var(--font)!important;letter-spacing:.05em!important}
+.insight-value{font-size:22px!important}
+.insight-detail{font-size:12px!important}
+.insight-note{font:600 11px var(--font)!important;letter-spacing:.05em!important}
+
+/* Comparativo em largura total (o bloco de pressão foi unificado em "Por estado") */
+.summary-comparison-full{grid-template-columns:1fr!important}
+.summary-comparison-full #compareGrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:auto!important}
+.summary-comparison-full #compareGrid .compare{height:auto!important}
+@media(max-width:1180px){.summary-comparison-full #compareGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:640px){.summary-comparison-full #compareGrid{grid-template-columns:1fr!important}}
+#tabSummary .compare .title span{font-size:15px}
+#tabSummary #compareGrid .compare .title small{font-size:12px!important}
+#tabSummary .compare .row{font-size:13px!important}
+#tabSummary #compareGrid .compare .row.head,#tabSummary #compareGrid .compare .row.head span{font-size:11px!important;letter-spacing:.04em}
+#tabSummary #compareGrid .compare .future .delta{font-size:12px!important}
+
+/* Sinais prioritários e extremos: só tamanho de letra nesta etapa */
+#tabSummary .alert .kind,#tabSummary .alert .date{font-size:11px!important}
+#tabSummary .alert .main{font-size:15px!important}
+#tabSummary .alert .detail{font-size:12px!important}
+#tabSummary .extreme h3{font-size:13px!important}
+#tabSummary .rank{font-size:12px!important}
+#tabSummary .rank .v{font-size:13px!important}
+#tabSummary #extremes .rank .city small{font-size:11px!important}
+</style>
+</head>
 <body>
 <div class="wrap">
 <header class="hero-header professional-header">
@@ -1530,14 +1665,11 @@ input,select{outline:none!important;transition:border-color .15s,box-shadow .15s
       </svg>
     </div>
     <div class="brand-copy professional-copy">
-      <div class="eyebrow">Inteligência de demanda · clima · reposição</div>
       <h1><span class="title-main">Monitor Climático</span><span class="title-region">Sul</span></h1>
-      <p class="header-subtitle">Visão executiva e operacional para antecipar impactos de frio, calor, chuva e viradas térmicas em RS, SC e PR.</p>
+      <p class="header-subtitle">Frio, calor, chuva e viradas térmicas · RS, SC e PR</p>
     </div>
   </div>
   <div class="header-status-panel">
-    <div class="status-chip status-chip-live"><span></span>Dados disponíveis</div>
-    <div class="status-chip">RS · SC · PR</div>
     <div class="meta" id="metaBox">Aguardando carregamento…</div>
   </div>
 </header>
@@ -1556,15 +1688,14 @@ input,select{outline:none!important;transition:border-color .15s,box-shadow .15s
 </nav>
 
 <section class="executive-filter-card">
-  <div class="executive-filter-head"><div><span class="section-kicker">Parâmetros da análise</span><h2>Filtros da visão executiva</h2></div><p>Os filtros abaixo afetam somente os indicadores, gráficos e resumos desta aba.</p></div>
-  <div class="controls" id="summaryFilters">
-  <div class="control"><label>Estado</label><select id="filterState"><option value="">Todos</option><option>RS</option><option>SC</option><option>PR</option></select></div>
-  <div class="control"><label>Limiar de frio (°C)</label><input id="coldLimit" type="number" min="-10" max="30" step="1" value="13"></div>
-  <div class="control"><label>Limiar de calor (°C)</label><input id="heatLimit" type="number" min="15" max="50" step="1" value="26"></div>
-  <div class="control"><label>Chuva forte (mm/dia)</label><input id="rainLimit" type="number" min="1" max="200" step="1" value="20"></div>
-  <div class="control wide"><label>Evento climático</label><select id="eventFilter" title="Filtra somente os indicadores da aba Resumo"><option value="">Todos</option><option value="cold">Frio</option><option value="heat">Calor</option><option value="rain">Chuva forte</option><option value="shift">Mudança brusca</option></select></div>
-  <div class="control period"><label>Período analisado</label><select id="periodFilter" title="Define somente o período analisado na aba Resumo"><option value="all">31 dias</option><option value="past">15 dias anteriores</option><option value="next7">Hoje + próximos 7 dias</option><option value="future15">Próximos 15 dias</option></select></div>
-  <div class="control city-control"><label>Cidades</label><div class="city-combo summary-city-combo"><div id="selectedCities" class="city-selected-list" aria-live="polite"></div><input id="searchCity" type="search" placeholder="Ex.: PASSO FUNDO" autocomplete="off" aria-autocomplete="list" aria-controls="citySuggestions" aria-expanded="false"></div><div id="citySuggestions" class="city-suggestions" role="listbox"></div></div>
+  <div class="controls" id="summaryFilters" title="Estes filtros afetam somente os indicadores, gráficos e resumos da Visão executiva.">
+  <div class="control"><label for="filterState">Estado</label><select id="filterState"><option value="">Todos</option><option>RS</option><option>SC</option><option>PR</option></select></div>
+  <div class="control num"><label for="coldLimit" title="Mínima abaixo deste valor conta como frio">Frio abaixo de</label><div class="input-unit"><input id="coldLimit" type="number" min="-10" max="30" step="1" value="13"><span>°C</span></div></div>
+  <div class="control num"><label for="heatLimit" title="Máxima igual ou acima deste valor conta como calor">Calor a partir de</label><div class="input-unit"><input id="heatLimit" type="number" min="15" max="50" step="1" value="26"><span>°C</span></div></div>
+  <div class="control num"><label for="rainLimit" title="Chuva diária igual ou acima deste valor conta como chuva forte">Chuva a partir de</label><div class="input-unit"><input id="rainLimit" type="number" min="1" max="200" step="1" value="20"><span>mm</span></div></div>
+  <div class="control wide"><label for="eventFilter">Evento</label><select id="eventFilter" title="Filtra somente os indicadores da Visão executiva"><option value="">Todos</option><option value="cold">Frio</option><option value="heat">Calor</option><option value="rain">Chuva forte</option><option value="shift">Mudança brusca</option></select></div>
+  <div class="control period"><label for="periodFilter">Período</label><select id="periodFilter" title="Define somente o período analisado na Visão executiva"><option value="all">15 dias antes e depois</option><option value="past">15 dias anteriores</option><option value="next7">Hoje + próximos 7 dias</option><option value="future15">Próximos 15 dias</option></select></div>
+  <div class="control city-control"><label for="searchCity">Cidades</label><div class="city-combo summary-city-combo"><div id="selectedCities" class="city-selected-list" aria-live="polite"></div><input id="searchCity" type="search" placeholder="Ex.: PASSO FUNDO" autocomplete="off" aria-autocomplete="list" aria-controls="citySuggestions" aria-expanded="false"></div><div id="citySuggestions" class="city-suggestions" role="listbox"></div></div>
   <div class="city-apply-wrap"><button type="button" id="applyCityFilters" class="primary city-apply" disabled>Aplicar filtros</button></div>
   </div>
 </section>
@@ -1577,7 +1708,7 @@ input,select{outline:none!important;transition:border-color .15s,box-shadow .15s
   <div class="tab-panel on" id="tabSummary" role="tabpanel" data-tab-panel="summary">
   <div class="summary-heading">
     <div><span class="section-kicker">Panorama consolidado</span><h2>Visão executiva do clima</h2><p>Indicadores orientados à tomada de decisão, com comparação histórica e previsão.</p></div>
-    <div class="summary-period-badge">Janela móvel · 31 dias</div>
+    <div class="summary-period-badge" id="summaryPeriodBadge">15 dias antes + hoje + 15 dias depois</div>
   </div>
   <div class="kpis professional-kpis" id="kpis"></div>
 
@@ -1587,7 +1718,7 @@ input,select{outline:none!important;transition:border-color .15s,box-shadow .15s
       <div id="trendChart" class="chart-box trend-chart" aria-label="Gráfico de evolução diária"></div>
     </article>
     <article class="dashboard-card">
-      <div class="dashboard-card-head"><div><span class="section-kicker">Pressão regional</span><h3>Risco por estado</h3></div></div>
+      <div class="dashboard-card-head"><div><span class="section-kicker">Por estado</span><h3>Sinais por estado</h3></div><span class="card-head-note"><span id="stateChartPeriod"></span><br>barra: % dos dias com sinal · à direita: cidades atingidas</span></div>
       <div id="stateChart" class="state-chart"></div>
     </article>
     <article class="dashboard-card">
@@ -1601,14 +1732,10 @@ input,select{outline:none!important;transition:border-color .15s,box-shadow .15s
     <div id="executiveInsights" class="executive-insights"></div>
   </section>
 
-  <div class="summary-two-column summary-comparison-row">
+  <div class="summary-two-column summary-comparison-row summary-comparison-full">
     <section class="section professional-section">
       <h2>Comparativo climático <span>15 dias anteriores × próximos 15 dias</span></h2>
       <div class="comparegrid" id="compareGrid"></div>
-    </section>
-    <section class="section professional-section">
-      <h2>Pressão climática por estado <span id="pressureTag">próximos 15 dias</span></h2>
-      <div class="pressuregrid" id="pressureGrid"></div>
     </section>
   </div>
 
@@ -1901,7 +2028,7 @@ function appliedCityKeySet(){return cityKeySet(appliedCities)}
 function sameCitySelection(a,b){const aa=[...cityKeySet(a)].sort(),bb=[...cityKeySet(b)].sort();return aa.length===bb.length&&aa.every((x,i)=>x===bb[i])}
 function readFilterControls(){return{st:$('filterState').value,cold:Number($('coldLimit').value)||13,heat:Number($('heatLimit').value)||26,rain:Number($('rainLimit').value)||20,event:$('eventFilter').value,period:$('periodFilter').value}}
 function sameFilterValues(a,b){if(!a||!b)return false;return a.st===b.st&&a.cold===b.cold&&a.heat===b.heat&&a.rain===b.rain&&a.event===b.event&&a.period===b.period}
-function updateCityApplyState(){const pending=!sameCitySelection(selectedCities,appliedCities)||!sameFilterValues(readFilterControls(),appliedFilterValues),btn=$('applyCityFilters'),note=$('cityFilterNote');btn.disabled=!pending;btn.classList.toggle('pending',pending);if(note)note.textContent=''}
+function updateCityApplyState(){const pending=!sameCitySelection(selectedCities,appliedCities)||!sameFilterValues(readFilterControls(),appliedFilterValues),btn=$('applyCityFilters'),note=$('cityFilterNote');btn.disabled=!pending;btn.classList.toggle('pending',pending);btn.textContent=pending?'Aplicar filtros':'Filtros aplicados';if(note)note.textContent=''}
 function cityMatchesSelection(st,city,selectedSet){return !selectedSet.size||selectedSet.has(cityKey(st,city))}
 function availableCitySuggestions(query){const st=$('filterState').value,q=norm(query),selected=selectedCityKeySet(),seen=new Set(),items=[];for(const loc of DATA){if(st&&loc.st!==st)continue;const key=cityKey(loc.st,loc.city);if(seen.has(key)||selected.has(key))continue;seen.add(key);const n=norm(loc.city);if(!q||n.includes(q))items.push({city:loc.city,st:loc.st,norm:n,starts:n.startsWith(q)})}items.sort((a,b)=>(b.starts-a.starts)||a.city.localeCompare(b.city,'pt-BR')||a.st.localeCompare(b.st));return items.slice(0,12)}
 function closeCitySuggestions(){const box=$('citySuggestions');box.classList.remove('open');box.innerHTML='';$('searchCity').setAttribute('aria-expanded','false');citySuggestionIndex=-1;citySuggestionItems=[]}
@@ -1941,17 +2068,19 @@ function selectHmCitySuggestion(index){const item=hmSuggestionItems[index];if(!i
 function filters(){const f=appliedFilterValues||readFilterControls();return{...f,cityKeys:appliedCityKeySet()}}
 function baseCities(){const f=filters();return DATA.filter(x=>(!f.st||x.st===f.st)&&cityMatchesSelection(x.st,x.city,f.cityKeys))}
 function recordMatchesEvent(r,f){if(f.event==='cold')return r.min<f.cold;if(f.event==='heat')return r.max>=f.heat;if(f.event==='rain')return r.rain>=f.rain;if(f.event==='shift')return Math.abs(r.deltaMax??0)>=SHIFT_LIMIT;return true}
-function recordMatchesPeriod(r,f){if(f.period==='past')return r.offset<0;if(f.period==='next7')return r.offset>=0&&r.offset<=6;if(f.period==='future15')return r.offset>0&&r.offset<=15;return true}
+function recordMatchesPeriod(r,f){if(f.period==='past')return r.offset>=-15&&r.offset<0;if(f.period==='next7')return r.offset>=0&&r.offset<=6;if(f.period==='future15')return r.offset>0&&r.offset<=15;return r.offset>=-15&&r.offset<=15}
+const PERIOD_LABELS={all:'15 dias antes + hoje + 15 dias depois',past:'15 dias anteriores',next7:'hoje + próximos 7 dias',future15:'próximos 15 dias'};
 function filteredRecords(){const f=filters();return RECS.filter(r=>(!f.st||r.st===f.st)&&cityMatchesSelection(r.st,r.city,f.cityKeys)&&recordMatchesEvent(r,f)&&recordMatchesPeriod(r,f)).sort((a,b)=>a.date-b.date||a.st.localeCompare(b.st)||a.city.localeCompare(b.city,'pt-BR'))}
 function avg(arr,key){const v=arr.map(x=>Number(x[key])).filter(Number.isFinite);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null}
 function pct(n,d){return d?Math.round(n/d*100):0}
 function fmt1(n){return Number.isFinite(n)?n.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1}):'—'}
 function fmtD(r){return pad(r.date.getDate())+'/'+pad(r.date.getMonth()+1)+'/'+r.date.getFullYear()}
 function deltaHtml(v,unit=''){if(!Number.isFinite(v))return'<span class="delta flat">—</span>';const cls=v>.15?'up':v<-.15?'down':'flat',arrow=v>.15?'▲':v<-.15?'▼':'•';return'<span class="delta '+cls+'">'+arrow+' '+(v>0?'+':'')+fmt1(v)+unit+'</span>'}
-function renderMeta(){const stale=lastUpdated&&Date.now()-lastUpdated.getTime()>36*3600000;$('metaBox').innerHTML='Atualizado em <b>'+(lastUpdated?lastUpdated.toLocaleString('pt-BR'):'—')+'</b> · <b>'+DATA.length+'</b> cidades'+(stale?' · <strong style="color:#b45309">Base desatualizada — verifique a coleta automática</strong>':'')}
-function renderKPIs(){const f=filters(),cities=baseCities(),r=filteredRecords(),n7=r.filter(x=>x.offset>=0&&x.offset<=6),cold=n7.filter(x=>x.min<f.cold),heat=n7.filter(x=>x.max>=f.heat),rain=n7.filter(x=>x.rain>=f.rain),shift=n7.filter(x=>Math.abs(x.deltaMax??0)>=SHIFT_LIMIT),past=r.filter(x=>x.offset<0),future=r.filter(x=>x.offset>0&&x.offset<=15),dmax=(avg(future,'max')??0)-(avg(past,'max')??0);const vals=[['Localidades',cities.length,'histórico recente + previsão operacional',''],['Frio · 7 dias',cold.length,new Set(cold.map(x=>x.st+'|'+x.city)).size+' cidades abaixo de '+f.cold+' °C','cold'],['Calor · 7 dias',heat.length,new Set(heat.map(x=>x.st+'|'+x.city)).size+' cidades em '+f.heat+' °C ou mais','heat'],['Chuva forte · 7 dias',rain.length,new Set(rain.map(x=>x.st+'|'+x.city)).size+' cidades com '+f.rain+' mm ou mais','rain'],['Viradas térmicas',shift.length,'variação diária ≥ '+SHIFT_LIMIT+' °C',''],['Tendência da máxima',(dmax>0?'+':'')+fmt1(dmax)+'<small>°C</small>','próximos 15 × anteriores 15',dmax>=0?'heat':'cold']];$('kpis').innerHTML=vals.map(x=>'<div class="kpi '+x[3]+'"><div class="lbl">'+x[0]+'</div><div class="val">'+x[1]+'</div><div class="cap">'+esc(x[2])+'</div></div>').join('')}
+function renderMeta(){const stale=lastUpdated&&Date.now()-lastUpdated.getTime()>36*3600000,box=$('metaBox');box.classList.toggle('stale',!!stale);box.title=lastUpdated?'Última coleta: '+lastUpdated.toLocaleString('pt-BR'):'';box.innerHTML='Atualizado em <b>'+(lastUpdated?lastUpdated.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—')+'</b> · <b>'+fmtInt(DATA.length)+'</b> cidades'+(stale?' · <strong>Base desatualizada — verifique a coleta automática</strong>':'')}
+function fmtInt(n){return Number.isFinite(Number(n))?Number(n).toLocaleString('pt-BR'):'—'}
+function renderKPIs(){const f=filters(),cities=baseCities(),r=filteredRecords(),n7=r.filter(x=>x.offset>=0&&x.offset<=6),cold=n7.filter(x=>x.min<f.cold),heat=n7.filter(x=>x.max>=f.heat),rain=n7.filter(x=>x.rain>=f.rain),shift=n7.filter(x=>Math.abs(x.deltaMax??0)>=SHIFT_LIMIT),past=r.filter(x=>x.offset<0),future=r.filter(x=>x.offset>0&&x.offset<=15),dmax=(avg(future,'max')??0)-(avg(past,'max')??0);const vals=[['Localidades',fmtInt(cities.length),'histórico recente + previsão operacional',''],['Frio · 7 dias',fmtInt(cold.length),fmtInt(new Set(cold.map(x=>x.st+'|'+x.city)).size)+' cidades abaixo de '+f.cold+' °C','cold'],['Calor · 7 dias',fmtInt(heat.length),fmtInt(new Set(heat.map(x=>x.st+'|'+x.city)).size)+' cidades em '+f.heat+' °C ou mais','heat'],['Chuva forte · 7 dias',fmtInt(rain.length),fmtInt(new Set(rain.map(x=>x.st+'|'+x.city)).size)+' cidades com '+f.rain+' mm ou mais','rain'],['Viradas térmicas',fmtInt(shift.length),'variação diária ≥ '+SHIFT_LIMIT+' °C',''],['Tendência da máxima',(dmax>0?'+':'')+fmt1(dmax)+'<small>°C</small>','próximos 15 × anteriores 15',dmax>=0?'heat':'cold']];$('kpis').innerHTML=vals.map(x=>'<div class="kpi '+x[3]+'"><div class="lbl">'+x[0]+'</div><div class="val">'+x[1]+'</div><div class="cap">'+esc(x[2])+'</div></div>').join('')}
 function renderCompare(){const f=filters(),cities=baseCities(),keys=new Set(cities.map(x=>x.st+'|'+x.city)),names={RS:'Rio Grande do Sul',SC:'Santa Catarina',PR:'Paraná'},scopes=f.st?[[f.st,names[f.st]]]:[['TOTAL','Todos os estados'],['RS',names.RS],['SC',names.SC],['PR',names.PR]];$('compareGrid').innerHTML=scopes.map(([st,name])=>{let r=filteredRecords().filter(x=>(st==='TOTAL'||x.st===st)),past=r.filter(x=>x.offset<0),future=r.filter(x=>x.offset>0&&x.offset<=15);const rows=[['Mínima média',avg(past,'min'),avg(future,'min'),'°C'],['Máxima média',avg(past,'max'),avg(future,'max'),'°C'],['Chuva média',avg(past,'rain'),avg(future,'rain'),' mm']];const coldPast=pct(past.filter(x=>x.min<f.cold).length,past.length),coldFuture=pct(future.filter(x=>x.min<f.cold).length,future.length);return'<div class="compare"><div class="title"><span>'+st+'</span><small>'+name+'</small></div><div class="row head"><span>Métrica</span><span>Anterior</span><span>Próximo / variação</span></div>'+rows.map(([lab,a,b,u])=>'<div class="row"><span>'+lab+'</span><span class="past">'+fmt1(a)+u+'</span><span class="future">'+fmt1(b)+u+deltaHtml((b??0)-(a??0),u)+'</span></div>').join('')+'<div class="row"><span>Cobertura frio</span><span class="past">'+coldPast+'%</span><span class="future">'+coldFuture+'%'+deltaHtml(coldFuture-coldPast,' p.p.')+'</span></div></div>'}).join('')}
-function renderPressure(){const f=filters(),cities=baseCities(),keys=new Set(cities.map(x=>x.st+'|'+x.city)),future=filteredRecords().filter(x=>x.offset>=0&&x.offset<=14),states=f.st?[f.st]:['RS','SC','PR'];$('pressureTag').textContent='hoje + previsão disponível';$('pressureGrid').innerHTML=states.map(st=>{const r=future.filter(x=>x.st===st),cityCount=new Set(r.map(x=>x.city)).size,cold=r.filter(x=>x.min<f.cold).length,heat=r.filter(x=>x.max>=f.heat).length,rain=r.filter(x=>x.rain>=f.rain).length;return'<div class="pressure"><div class="head"><b>'+st+'</b><small>'+cityCount+' cidades</small></div>'+pRow('Frio',cold,r.length,'cold')+pRow('Calor',heat,r.length,'heat')+pRow('Chuva forte',rain,r.length,'rain')+'</div>'}).join('');function pRow(l,n,d,c){return'<div class="prow"><div class="lab"><span>'+l+'</span><b>'+n+' · '+pct(n,d)+'%</b></div><div class="track '+c+'"><i style="width:'+pct(n,d)+'%"></i></div></div>'}}
+function renderPressure(){if(!$('pressureGrid'))return;const f=filters(),cities=baseCities(),keys=new Set(cities.map(x=>x.st+'|'+x.city)),future=filteredRecords().filter(x=>x.offset>=0&&x.offset<=14),states=f.st?[f.st]:['RS','SC','PR'];$('pressureTag').textContent='hoje + previsão disponível';$('pressureGrid').innerHTML=states.map(st=>{const r=future.filter(x=>x.st===st),cityCount=new Set(r.map(x=>x.city)).size,cold=r.filter(x=>x.min<f.cold).length,heat=r.filter(x=>x.max>=f.heat).length,rain=r.filter(x=>x.rain>=f.rain).length;return'<div class="pressure"><div class="head"><b>'+st+'</b><small>'+cityCount+' cidades</small></div>'+pRow('Frio',cold,r.length,'cold')+pRow('Calor',heat,r.length,'heat')+pRow('Chuva forte',rain,r.length,'rain')+'</div>'}).join('');function pRow(l,n,d,c){return'<div class="prow"><div class="lab"><span>'+l+'</span><b>'+n+' · '+pct(n,d)+'%</b></div><div class="track '+c+'"><i style="width:'+pct(n,d)+'%"></i></div></div>'}}
 function renderAlerts(){const f=filters(),cities=baseCities(),keys=new Set(cities.map(x=>x.st+'|'+x.city)),future=filteredRecords().filter(x=>x.offset>=0&&x.offset<=14),events=[];(f.st?[f.st]:['RS','SC','PR']).forEach(st=>{const totalCities=new Set(future.filter(x=>x.st===st).map(x=>x.city)).size||1;for(let off=0;off<=14;off++){const day=future.filter(x=>x.st===st&&x.offset===off);if(!day.length)continue;const cold=day.filter(x=>x.min<f.cold),heat=day.filter(x=>x.max>=f.heat),rain=day.filter(x=>x.rain>=f.rain),shift=day.filter(x=>Math.abs(x.deltaMax??0)>=SHIFT_LIMIT),d=day[0];if(cold.length){const min=Math.min(...cold.map(x=>x.min));events.push({type:'cold',st,d,count:cold.length,score:pct(cold.length,totalCities)*2+(f.cold-min)*3,main:cold.length+'/'+totalCities+' cidades abaixo de '+f.cold+' °C',detail:'menor mínima '+min+' °C'})}if(heat.length){const max=Math.max(...heat.map(x=>x.max));events.push({type:'heat',st,d,count:heat.length,score:pct(heat.length,totalCities)*2+(max-f.heat)*3,main:heat.length+'/'+totalCities+' cidades em calor',detail:'maior máxima '+max+' °C'})}if(rain.length){const max=Math.max(...rain.map(x=>x.rain));events.push({type:'rain',st,d,count:rain.length,score:pct(rain.length,totalCities)*2+Math.min(max,80),main:rain.length+'/'+totalCities+' cidades com chuva forte',detail:'pico '+fmt1(max)+' mm/dia'})}if(shift.length){const max=Math.max(...shift.map(x=>Math.abs(x.deltaMax)));events.push({type:'shift',st,d,count:shift.length,score:pct(shift.length,totalCities)*1.5+max*3,main:shift.length+'/'+totalCities+' cidades com virada térmica',detail:'maior variação '+fmt1(max)+' °C em 24h'})}}});events.sort((a,b)=>b.score-a.score||a.d.date-b.d.date);const list=events.slice(0,15);$('alerts').innerHTML=list.length?list.map(e=>'<div class="alert '+e.type+'"><div class="top"><span class="kind">'+({cold:'❄ Frio',heat:'☀ Calor',rain:'☂ Chuva',shift:'↕ Mudança'}[e.type])+' · '+e.st+'</span><span class="date">'+fmtD(e.d)+'</span></div><div class="main">'+e.main+'</div><div class="detail">'+e.detail+' · sinal climático para revisão de envio</div></div>').join(''):'<div class="empty">Nenhum sinal acima dos limiares configurados.</div>'}
 function renderExtremes(){
   const f=filters(),future=filteredRecords().filter(x=>x.offset>=0&&x.offset<=14),box=$('extremes'),supp=$('extremeSupplement');
@@ -2092,8 +2221,8 @@ function signalBadges(r){const s=tableSignalFlags(r),out=[s.cold?'<span class="b
 function tableCellHtml(r,key){if(key==='horizon')return periodPill(r);if(key==='city')return'<span class="cell-city-name" title="'+esc(r.city||'—')+' - '+esc(r.st||'')+'">'+esc(r.city||'—')+'</span>';if(key==='date')return r.date instanceof Date?WDS[r.date.getDay()]+' '+fmtD(r):'—';if(key==='conditionLabel')return'<span class="condition-pill" title="'+esc(r.conditionLabel||'—')+'">'+esc(r.conditionIcon||'')+' '+esc(r.conditionLabel||'—')+'</span>';if(key==='signals')return signalBadges(r);if(key==='details')return'<button class="details-btn" data-detail="'+esc(r.st+'|'+r.city+'|'+r.iso)+'">'+(tblExpandedKey===r.st+'|'+r.city+'|'+r.iso?'Fechar':'Ver')+'</button>';if(key==='trendLabel')return'<span class="trend-pill '+esc(r.trendKey)+'">'+esc(r.trendLabel)+'</span>';if(['min','max','apparentMin','apparentMax','amp','deltaMin','deltaMax','minMin','maxMax','avgMin','avgMax','apparentMin','apparentMax'].includes(key))return Number.isFinite(r[key])?fmt1(r[key]):'—';if(['rain','rainHours','rain3','rain7','rainSum','maxRain'].includes(key))return Number.isFinite(r[key])?fmt1(r[key]):'—';if(['windMax','gustMax','maxWind','maxGust'].includes(key))return Number.isFinite(r[key])?fmt1(r[key]):'—';if(['pp','maxChance'].includes(key))return Number.isFinite(r[key])?Math.round(r[key]):'—';if(key==='signalCount')return tableSignalFlags(r).count;if(key==='source')return esc(r.source||'—');return esc(r[key]??'—')}
 function tablePlainValue(r,key){if(key==='horizon')return r.horizon||r.period||'';if(key==='date')return r.date instanceof Date?fmtD(r):'';if(key==='conditionLabel')return r.conditionLabel||'';if(key==='signals'){const s=tableSignalFlags(r);return[['cold','FRIO'],['heat','CALOR'],['rain','CHUVA'],['shift','VIRADA']].filter(([k])=>s[k]).map(x=>x[1]).join(', ')}if(key==='details')return'';if(key==='trendLabel')return r.trendLabel||'';return r[key]??''}
 function detailRowHtml(r,colspan){const f=TABLE_LIMITS,s=tableSignalFlags(r);return'<tr class="tbl-detail-row"><td colspan="'+colspan+'"><div class="tbl-detail-box"><div class="tbl-detail-item"><b>Fonte</b><span>'+esc(r.source||'—')+'</span></div><div class="tbl-detail-item"><b>Coordenadas</b><span>'+fmt1(r.lat)+' / '+fmt1(r.lon)+'</span></div><div class="tbl-detail-item"><b>Código meteorológico</b><span>'+(r.wc??'—')+' · '+esc(r.conditionLabel)+'</span></div><div class="tbl-detail-item"><b>Limiares aplicados</b><span>Frio &lt; '+f.cold+' °C · calor ≥ '+f.heat+' °C · chuva ≥ '+f.rain+' mm</span></div><div class="tbl-detail-item"><b>Sinais ativos</b><span>'+(s.count?tablePlainValue(r,'signals'):'Nenhum')+'</span></div><div class="tbl-detail-item"><b>Acumulados</b><span>3 dias: '+fmt1(r.rain3)+' mm · 7 dias: '+fmt1(r.rain7)+' mm</span></div><div class="tbl-detail-item"><b>Vento</b><span>'+fmt1(r.windMax)+' km/h · rajada '+fmt1(r.gustMax)+' km/h · '+esc(r.windDirLabel)+'</span></div><div class="tbl-detail-item"><b>Variações</b><span>mín '+(Number.isFinite(r.deltaMin)?(r.deltaMin>0?'+':'')+fmt1(r.deltaMin):'—')+' °C · máx '+(Number.isFinite(r.deltaMax)?(r.deltaMax>0?'+':'')+fmt1(r.deltaMax):'—')+' °C</span></div><div class="tbl-detail-item"><b>Interpretação</b><span>Sensação térmica e acumulados dependem das variáveis disponíveis na última atualização.</span></div><div class="tbl-detail-item"><b>Horizonte</b><span>'+esc(r.horizon)+' · '+esc(r.period)+'</span></div></div></td></tr>'}
-function renderTableSummary(records){const f=filters(),cities=new Set(records.map(r=>r.st+'|'+r.city)),minRec=records.reduce((a,r)=>!a||r.min<a.min?r:a,null),maxRec=records.reduce((a,r)=>!a||r.max>a.max?r:a,null),rainRec=records.reduce((a,r)=>!a||r.rain>a.rain?r:a,null),probRec=records.filter(r=>Number.isFinite(r.pp)).reduce((a,r)=>!a||r.pp>a.pp?r:a,null),sigs=records.map(tableSignalFlags);const cards=[['Registros',records.length,'linhas após todos os filtros',''],['Cidades',cities.size,'localidades distintas',''],['Menor mínima',minRec?fmt1(minRec.min)+' °C':'—',minRec?minRec.city+'-'+minRec.st+' · '+fmtD(minRec):'—','cold'],['Maior máxima',maxRec?fmt1(maxRec.max)+' °C':'—',maxRec?maxRec.city+'-'+maxRec.st+' · '+fmtD(maxRec):'—','heat'],['Maior chuva',rainRec?fmt1(rainRec.rain)+' mm':'—',rainRec?rainRec.city+'-'+rainRec.st+' · '+fmtD(rainRec):'—','rain'],['Maior chance',probRec?Math.round(probRec.pp)+'%':'—',probRec?probRec.city+'-'+probRec.st+' · '+fmtD(probRec):'sem dado','rain'],['Frio / calor',sigs.filter(x=>x.cold).length+' / '+sigs.filter(x=>x.heat).length,'registros com sinal',''],['Chuva / virada',sigs.filter(x=>x.rain).length+' / '+sigs.filter(x=>x.shift).length,'registros com sinal','']];$('tblSummary').innerHTML=cards.map(c=>'<div class="tbl-summary-card '+c[3]+'"><div class="lab">'+c[0]+'</div><div class="value">'+c[1]+'</div><div class="subvalue" title="'+esc(c[2])+'">'+esc(c[2])+'</div></div>').join('')}
-function renderTable(){const records=tableFilteredRecords();renderTableSummary(records);tableActiveFilterText();let rows=sortTableRows(tableRowsForView(records)),cols=tableColumns(),pages=Math.max(1,Math.ceil(rows.length/tblPageSize));tblPage=Math.max(1,Math.min(tblPage,pages));const start=(tblPage-1)*tblPageSize,end=Math.min(start+tblPageSize,rows.length),page=rows.slice(start,end);let h='<thead><tr>'+cols.map(([key,label,cls])=>'<th class="'+cls+(tblSortKey===key?' sort-active':'')+'"><button data-sort="'+key+'">'+label+(tblSortKey===key?(tblSortDir==='asc'?' ▲':' ▼'):'')+'</button></th>').join('')+'</tr></thead><tbody>';if(!page.length)h+='<tr><td class="tbl-empty" colspan="'+cols.length+'">Nenhum registro encontrado para os filtros atuais.</td></tr>';page.forEach(r=>{const sig=tblView==='detail'?tableSignalFlags(r):null,rowClass=tblView==='detail'?((sig.cold?' row-cold':'')+(sig.heat?' row-heat':'')+(sig.rain?' row-rain':'')):'';h+='<tr class="'+rowClass+'">'+cols.map(([key,label,cls])=>{let extra='';if(key==='min'&&sig?.cold)extra=' cold-value';if(key==='max'&&sig?.heat)extra=' heat-value';if(key==='rain'&&sig?.rain)extra=' rain-value';return'<td class="'+cls+extra+'">'+tableCellHtml(r,key)+'</td>'}).join('')+'</tr>';if(tblView==='detail'&&tblExpandedKey===r.st+'|'+r.city+'|'+r.iso)h+=detailRowHtml(r,cols.length)});h+='</tbody>';$('dataTable').innerHTML=h;$('tblCount').innerHTML=rows.length?'<b>Exibindo '+(start+1)+'–'+end+'</b> de '+rows.length+' · visão detalhada':'Nenhum registro';$('tblPage').textContent='Página '+tblPage+' de '+pages;$('tblFirst').disabled=$('tblPrev').disabled=tblPage<=1;$('tblNext').disabled=$('tblLast').disabled=tblPage>=pages;$('tblTag').textContent='linhas por cidade e dia · visão detalhada · '+records.length+' registros-base';$('tblScroll').scrollTop=0}
+function renderTableSummary(records){const f=filters(),cities=new Set(records.map(r=>r.st+'|'+r.city)),minRec=records.reduce((a,r)=>!a||r.min<a.min?r:a,null),maxRec=records.reduce((a,r)=>!a||r.max>a.max?r:a,null),rainRec=records.reduce((a,r)=>!a||r.rain>a.rain?r:a,null),probRec=records.filter(r=>Number.isFinite(r.pp)).reduce((a,r)=>!a||r.pp>a.pp?r:a,null),sigs=records.map(tableSignalFlags);const cards=[['Registros',fmtInt(records.length),'linhas após todos os filtros',''],['Cidades',fmtInt(cities.size),'localidades distintas',''],['Menor mínima',minRec?fmt1(minRec.min)+' °C':'—',minRec?minRec.city+'-'+minRec.st+' · '+fmtD(minRec):'—','cold'],['Maior máxima',maxRec?fmt1(maxRec.max)+' °C':'—',maxRec?maxRec.city+'-'+maxRec.st+' · '+fmtD(maxRec):'—','heat'],['Maior chuva',rainRec?fmt1(rainRec.rain)+' mm':'—',rainRec?rainRec.city+'-'+rainRec.st+' · '+fmtD(rainRec):'—','rain'],['Maior chance',probRec?Math.round(probRec.pp)+'%':'—',probRec?probRec.city+'-'+probRec.st+' · '+fmtD(probRec):'sem dado','rain'],['Frio / calor',fmtInt(sigs.filter(x=>x.cold).length)+' / '+fmtInt(sigs.filter(x=>x.heat).length),'registros com sinal',''],['Chuva / virada',fmtInt(sigs.filter(x=>x.rain).length)+' / '+fmtInt(sigs.filter(x=>x.shift).length),'registros com sinal','']];$('tblSummary').innerHTML=cards.map(c=>'<div class="tbl-summary-card '+c[3]+'"><div class="lab">'+c[0]+'</div><div class="value">'+c[1]+'</div><div class="subvalue" title="'+esc(c[2])+'">'+esc(c[2])+'</div></div>').join('')}
+function renderTable(){const records=tableFilteredRecords();renderTableSummary(records);tableActiveFilterText();let rows=sortTableRows(tableRowsForView(records)),cols=tableColumns(),pages=Math.max(1,Math.ceil(rows.length/tblPageSize));tblPage=Math.max(1,Math.min(tblPage,pages));const start=(tblPage-1)*tblPageSize,end=Math.min(start+tblPageSize,rows.length),page=rows.slice(start,end);let h='<thead><tr>'+cols.map(([key,label,cls])=>'<th class="'+cls+(tblSortKey===key?' sort-active':'')+'"><button data-sort="'+key+'">'+label+(tblSortKey===key?(tblSortDir==='asc'?' ▲':' ▼'):'')+'</button></th>').join('')+'</tr></thead><tbody>';if(!page.length)h+='<tr><td class="tbl-empty" colspan="'+cols.length+'">Nenhum registro encontrado para os filtros atuais.</td></tr>';page.forEach(r=>{const sig=tblView==='detail'?tableSignalFlags(r):null,rowClass=tblView==='detail'?((sig.cold?' row-cold':'')+(sig.heat?' row-heat':'')+(sig.rain?' row-rain':'')):'';h+='<tr class="'+rowClass+'">'+cols.map(([key,label,cls])=>{let extra='';if(key==='min'&&sig?.cold)extra=' cold-value';if(key==='max'&&sig?.heat)extra=' heat-value';if(key==='rain'&&sig?.rain)extra=' rain-value';return'<td class="'+cls+extra+'">'+tableCellHtml(r,key)+'</td>'}).join('')+'</tr>';if(tblView==='detail'&&tblExpandedKey===r.st+'|'+r.city+'|'+r.iso)h+=detailRowHtml(r,cols.length)});h+='</tbody>';$('dataTable').innerHTML=h;$('tblCount').innerHTML=rows.length?'<b>Exibindo '+(start+1)+'–'+end+'</b> de '+rows.length+' · visão detalhada':'Nenhum registro';$('tblPage').textContent='Página '+tblPage+' de '+pages;$('tblFirst').disabled=$('tblPrev').disabled=tblPage<=1;$('tblNext').disabled=$('tblLast').disabled=tblPage>=pages;$('tblTag').textContent='linhas por cidade e dia · visão detalhada · '+fmtInt(records.length)+' registros-base';$('tblScroll').scrollTop=0}
 function applyTableFilters(){if($('tblCity').value.trim())commitTableTypedCity();tblAppliedCities=tblSelectedCities.map(x=>({city:x.city,st:x.st}));tblLocalFilters=readTableFilters();tblPage=1;tblExpandedKey='';renderTable()}
 function resetTableFilters(){closeTableCitySuggestions();closeTblSelectedCitiesOverlay();tblSelectedCities=[];tblAppliedCities=[];renderTblSelectedCities();['tblCity','tblDateFrom','tblDateTo'].forEach(id=>$(id).value='');$('tblState').value='';$('tblPeriodLocal').value='all';$('tblCondition').value='';$('tblSignal').value='';tblLocalFilters=readTableFilters();tblPage=1;tblExpandedKey='';renderTable()}
 function exportTableCSV(){const records=tableFilteredRecords(),rows=sortTableRows(tableRowsForView(records)),cols=tableColumns().filter(c=>c[0]!=='details'),lines=[cols.map(c=>q(c[1])).join(';')];rows.forEach(r=>lines.push(cols.map(c=>q(tablePlainValue(r,c[0]))).join(';')));const blob=new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tabela_climatica_detalhada_'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
@@ -2384,34 +2513,45 @@ async function renderGeoMap(){
 
 function executiveDailySeries(records){
   const by=new Map();
-  records.forEach(r=>{let g=by.get(r.iso);if(!g){g={iso:r.iso,date:r.date,min:[],max:[],rain:[]};by.set(r.iso,g)}if(Number.isFinite(r.min))g.min.push(r.min);if(Number.isFinite(r.max))g.max.push(r.max);if(Number.isFinite(r.rain))g.rain.push(r.rain)});
-  return [...by.values()].sort((a,b)=>a.date-b.date).map(g=>({iso:g.iso,date:g.date,min:g.min.length?g.min.reduce((a,b)=>a+b,0)/g.min.length:null,max:g.max.length?g.max.reduce((a,b)=>a+b,0)/g.max.length:null,rain:g.rain.length?g.rain.reduce((a,b)=>a+b,0)/g.rain.length:null}));
+  records.forEach(r=>{let g=by.get(r.iso);if(!g){g={iso:r.iso,date:r.date,offset:r.offset,min:[],max:[],rain:[]};by.set(r.iso,g)}if(Number.isFinite(r.min))g.min.push(r.min);if(Number.isFinite(r.max))g.max.push(r.max);if(Number.isFinite(r.rain))g.rain.push(r.rain)});
+  return [...by.values()].sort((a,b)=>a.date-b.date).map(g=>({iso:g.iso,date:g.date,offset:g.offset,min:g.min.length?g.min.reduce((a,b)=>a+b,0)/g.min.length:null,max:g.max.length?g.max.reduce((a,b)=>a+b,0)/g.max.length:null,rain:g.rain.length?g.rain.reduce((a,b)=>a+b,0)/g.rain.length:null}));
 }
+let trendChartWidth=0,trendChartObserver=null;
 function renderTrendChart(){
   const box=$('trendChart');if(!box)return;const series=executiveDailySeries(filteredRecords());
+  if(!trendChartObserver&&'ResizeObserver' in window){trendChartObserver=new ResizeObserver(()=>{const w=Math.round(box.clientWidth);if(w&&Math.abs(w-trendChartWidth)>4)renderTrendChart()});trendChartObserver.observe(box)}
   if(!series.length){box.innerHTML='<div class="chart-empty">Nenhum dado disponível para os filtros selecionados.</div>';return}
-  const W=960,H=300,L=52,R=50,T=24,B=42,plotW=W-L-R,plotH=H-T-B;
+  const cs=getComputedStyle(box),inner=box.clientWidth-parseFloat(cs.paddingLeft||0)-parseFloat(cs.paddingRight||0);trendChartWidth=Math.round(box.clientWidth);
+  const W=Math.max(320,Math.round(inner>0?inner:960)),H=W<560?260:320,L=40,R=W<560?40:52,T=30,B=30,plotW=W-L-R,plotH=H-T-B;
   const temps=series.flatMap(x=>[x.min,x.max]).filter(Number.isFinite),rains=series.map(x=>x.rain).filter(Number.isFinite);
   let tMin=Math.floor(Math.min(...temps)-2),tMax=Math.ceil(Math.max(...temps)+2);if(tMin===tMax){tMin-=1;tMax+=1}
-  const rainMax=Math.max(5,Math.ceil(Math.max(...rains,0)/5)*5),x=i=>L+(series.length===1?plotW/2:i*plotW/(series.length-1)),yT=v=>T+(tMax-v)/(tMax-tMin)*plotH,yR=v=>T+plotH-(v/rainMax)*plotH;
-  const path=key=>series.map((d,i)=>Number.isFinite(d[key])?(i?'L':'M')+x(i).toFixed(1)+' '+yT(d[key]).toFixed(1):'').join(' ');
-  let svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Evolução de temperatura e chuva">';
-  for(let i=0;i<=5;i++){const yy=T+i*plotH/5,val=tMax-i*(tMax-tMin)/5;svg+='<line class="chart-grid" x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'"/><text class="chart-axis" x="'+(L-9)+'" y="'+(yy+3)+'" text-anchor="end">'+Math.round(val)+'°</text>'}
-  svg+='<text class="chart-axis" x="'+(W-R+8)+'" y="'+(T+3)+'">'+fmt1(rainMax)+' mm</text><text class="chart-axis" x="'+(W-R+8)+'" y="'+(T+plotH)+'">0</text>';
-  const bw=Math.max(4,Math.min(18,plotW/Math.max(series.length,1)*.52));series.forEach((d,i)=>{if(Number.isFinite(d.rain)){const yy=yR(d.rain);svg+='<rect class="chart-rain-bar" x="'+(x(i)-bw/2)+'" y="'+yy+'" width="'+bw+'" height="'+Math.max(0,T+plotH-yy)+'" rx="2"><title>'+fmtD({date:d.date})+' · chuva média '+fmt1(d.rain)+' mm</title></rect>'}});
+  const n=series.length,step=n>1?plotW/(n-1):0,rainMax=Math.max(5,Math.ceil(Math.max(...rains,0)/5)*5),x=i=>L+(n===1?plotW/2:i*step),yT=v=>T+(tMax-v)/(tMax-tMin)*plotH,yR=v=>T+plotH-(v/rainMax)*plotH;
+  const path=key=>{let out='',pen=false;series.forEach((d,i)=>{if(Number.isFinite(d[key])){out+=(pen?'L':'M')+x(i).toFixed(1)+' '+yT(d[key]).toFixed(1)+' ';pen=true}else pen=false});return out};
+  const todayIdx=series.findIndex(d=>d.offset===0),firstFut=todayIdx>=0?todayIdx:series.findIndex(d=>d.offset>0);
+  let svg='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="Evolução de temperatura e chuva">';
+  if(firstFut>=0){const fx=firstFut>0?x(firstFut)-step/2:L;svg+='<rect class="chart-forecast-band" x="'+fx.toFixed(1)+'" y="'+T+'" width="'+(W-R-fx).toFixed(1)+'" height="'+plotH+'"/>';svg+='<text class="chart-zone" x="'+(fx+8).toFixed(1)+'" y="'+(T-10)+'">Previsão</text>';if(fx-L>70)svg+='<text class="chart-zone" x="'+(fx-8).toFixed(1)+'" y="'+(T-10)+'" text-anchor="end">Realizado</text>'}
+  for(let i=0;i<=5;i++){const yy=T+i*plotH/5,val=tMax-i*(tMax-tMin)/5;svg+='<line class="chart-grid" x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'"/><text class="chart-axis" x="'+(L-8)+'" y="'+(yy+4)+'" text-anchor="end">'+Math.round(val)+'°</text>'}
+  svg+='<text class="chart-axis" x="'+(W-R+8)+'" y="'+(T+4)+'">'+fmt1(rainMax)+'</text><text class="chart-axis" x="'+(W-R+8)+'" y="'+(T+18)+'">mm</text><text class="chart-axis" x="'+(W-R+8)+'" y="'+(T+plotH+4)+'">0</text>';
+  const bw=Math.max(3,Math.min(18,step*.55||12));series.forEach((d,i)=>{if(Number.isFinite(d.rain)){const yy=yR(d.rain);svg+='<rect class="chart-rain-bar" x="'+(x(i)-bw/2).toFixed(1)+'" y="'+yy.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(0,T+plotH-yy).toFixed(1)+'" rx="2"><title>'+fmtD({date:d.date})+' · chuva média '+fmt1(d.rain)+' mm</title></rect>'}});
+  if(todayIdx>=0){const tx=x(todayIdx);svg+='<line class="chart-today" x1="'+tx.toFixed(1)+'" y1="'+(T-4)+'" x2="'+tx.toFixed(1)+'" y2="'+(T+plotH)+'"/>'}
   svg+='<path class="chart-line-min" d="'+path('min')+'"/><path class="chart-line-max" d="'+path('max')+'"/>';
-  series.forEach((d,i)=>{if(Number.isFinite(d.min))svg+='<circle class="chart-dot-min" cx="'+x(i)+'" cy="'+yT(d.min)+'" r="'+(series.length>20?2.2:3.2)+'"><title>'+fmtD({date:d.date})+' · mínima média '+fmt1(d.min)+' °C</title></circle>';if(Number.isFinite(d.max))svg+='<circle class="chart-dot-max" cx="'+x(i)+'" cy="'+yT(d.max)+'" r="'+(series.length>20?2.2:3.2)+'"><title>'+fmtD({date:d.date})+' · máxima média '+fmt1(d.max)+' °C</title></circle>'});
-  series.forEach((d,i)=>{const tx=x(i),ty=H-28;svg+='<text class="chart-axis chart-axis-x" x="'+tx+'" y="'+ty+'" text-anchor="end" transform="rotate(-90 '+tx+' '+ty+')">'+pad(d.date.getDate())+'/'+pad(d.date.getMonth()+1)+'</text>'});
+  const r=n>40?0:n>20?2.6:3.4;if(r)series.forEach((d,i)=>{if(Number.isFinite(d.min))svg+='<circle class="chart-dot-min" cx="'+x(i).toFixed(1)+'" cy="'+yT(d.min).toFixed(1)+'" r="'+r+'"><title>'+fmtD({date:d.date})+' · mínima média '+fmt1(d.min)+' °C</title></circle>';if(Number.isFinite(d.max))svg+='<circle class="chart-dot-max" cx="'+x(i).toFixed(1)+'" cy="'+yT(d.max).toFixed(1)+'" r="'+r+'"><title>'+fmtD({date:d.date})+' · máxima média '+fmt1(d.max)+' °C</title></circle>'});
+  const every=Math.max(1,Math.ceil(46/(step||46))),anchor=todayIdx>=0?todayIdx:0,ty=T+plotH+19;
+  series.forEach((d,i)=>{if((i-anchor)%every!==0)return;const isToday=i===todayIdx,lab=isToday?'Hoje':pad(d.date.getDate())+'/'+pad(d.date.getMonth()+1);svg+='<text class="chart-axis chart-axis-x'+(isToday?' chart-axis-today':'')+'" x="'+x(i).toFixed(1)+'" y="'+ty+'" text-anchor="middle">'+lab+'</text>'});
   svg+='</svg>';box.innerHTML=svg;
 }
 function renderStateChart(){
-  const box=$('stateChart');if(!box)return;const f=filters(),records=filteredRecords(),states=f.st?[f.st]:['RS','SC','PR'];
-  box.innerHTML=states.map(st=>{const r=records.filter(x=>x.st===st),total=r.length||1,cold=r.filter(x=>x.min<f.cold).length,heat=r.filter(x=>x.max>=f.heat).length,rain=r.filter(x=>x.rain>=f.rain).length,coldPct=Math.round(cold/total*100),heatPct=Math.round(heat/total*100),rainPct=Math.round(rain/total*100);return '<div class="state-row"><div class="state-row-head"><b>'+st+'</b><span>'+new Set(r.map(x=>x.city)).size+' cidades · '+fmt1(avg(r,'min'))+' / '+fmt1(avg(r,'max'))+' °C</span></div><div class="state-bar-group"><div class="state-bar cold"><span>Frio</span><div class="state-bar-track"><i style="width:'+coldPct+'%"></i></div><strong>'+coldPct+'%</strong></div><div class="state-bar heat"><span>Calor</span><div class="state-bar-track"><i style="width:'+heatPct+'%"></i></div><strong>'+heatPct+'%</strong></div><div class="state-bar rain"><span>Chuva</span><div class="state-bar-track"><i style="width:'+rainPct+'%"></i></div><strong>'+rainPct+'%</strong></div></div></div>'}).join('')||'<div class="chart-empty">Sem dados regionais.</div>';
+  const box=$('stateChart');if(!box)return;const f=filters(),records=filteredRecords(),cities=baseCities(),states=f.st?[f.st]:['RS','SC','PR'],tag=$('stateChartPeriod');
+  if(tag)tag.textContent=PERIOD_LABELS[f.period]||PERIOD_LABELS.all;
+  const signals=[['cold','Frio','mínima abaixo de '+f.cold+' °C',x=>x.min<f.cold],['heat','Calor','máxima a partir de '+f.heat+' °C',x=>x.max>=f.heat],['rain','Chuva forte','a partir de '+f.rain+' mm/dia',x=>x.rain>=f.rain]];
+  box.innerHTML=states.map(st=>{const r=records.filter(x=>x.st===st),total=new Set(cities.filter(x=>x.st===st).map(x=>x.city)).size||new Set(r.map(x=>x.city)).size;if(!total)return'';
+    const rows=signals.map(([cls,label,hint,test])=>{const hits=r.filter(test),n=new Set(hits.map(x=>x.city)).size,p=pct(hits.length,r.length);return'<div class="state-bar '+cls+'" title="'+esc(label+' ('+hint+'): '+p+'% dos dias-cidade do período, em '+n+' de '+total+' cidades')+'"><span>'+label+'</span><div class="state-bar-track"><i style="width:'+p+'%"></i></div><strong>'+p+'%</strong><em>'+fmtInt(n)+' de '+fmtInt(total)+' cid.</em></div>'}).join('');
+    return '<div class="state-row"><div class="state-row-head"><b>'+st+'</b><span>'+fmtInt(total)+' cidades · mín. '+fmt1(avg(r,'min'))+' °C · máx. '+fmt1(avg(r,'max'))+' °C</span></div><div class="state-bar-group">'+rows+'</div></div>'}).join('')||'<div class="chart-empty">Sem dados regionais.</div>';
 }
 function renderEventChart(){
   const box=$('eventChart');if(!box)return;const f=filters(),r=filteredRecords(),items=[{name:'Frio',color:'#2463d4',count:r.filter(x=>x.min<f.cold).length},{name:'Calor',color:'#e7682a',count:r.filter(x=>x.max>=f.heat).length},{name:'Chuva forte',color:'#0c97c4',count:r.filter(x=>x.rain>=f.rain).length},{name:'Virada',color:'#7656d6',count:r.filter(x=>Math.abs(x.deltaMax??0)>=SHIFT_LIMIT).length}],total=items.reduce((a,b)=>a+b.count,0),C=2*Math.PI*55;
-  let offset=0,circles='';items.forEach(it=>{const len=total?it.count/total*C:0;circles+='<circle cx="80" cy="80" r="55" fill="none" stroke="'+it.color+'" stroke-width="18" stroke-dasharray="'+len+' '+(C-len)+'" stroke-dashoffset="'+(-offset)+'" transform="rotate(-90 80 80)"><title>'+it.name+': '+it.count+'</title></circle>';offset+=len});
-  box.innerHTML='<svg viewBox="0 0 160 160" aria-label="Distribuição dos sinais"><circle cx="80" cy="80" r="55" fill="none" stroke="#edf2f7" stroke-width="18"/>'+circles+'<text x="80" y="77" text-anchor="middle" style="font-size:23px;font-weight:800;fill:#0b2545">'+total+'</text><text x="80" y="94" text-anchor="middle" style="font-size:8px;fill:#718398;text-transform:uppercase">ocorrências</text></svg><div class="event-list">'+items.map(it=>'<div class="event-list-row"><i style="background:'+it.color+'"></i><span>'+it.name+'</span><b>'+it.count+'</b></div>').join('')+'</div>';
+  let offset=0,circles='';items.forEach(it=>{const len=total?it.count/total*C:0;circles+='<circle cx="80" cy="80" r="55" fill="none" stroke="'+it.color+'" stroke-width="18" stroke-dasharray="'+len+' '+(C-len)+'" stroke-dashoffset="'+(-offset)+'" transform="rotate(-90 80 80)"><title>'+it.name+': '+fmtInt(it.count)+'</title></circle>';offset+=len});
+  box.innerHTML='<svg viewBox="0 0 160 160" aria-label="Distribuição dos sinais"><circle cx="80" cy="80" r="55" fill="none" stroke="#edf2f7" stroke-width="18"/>'+circles+'<text x="80" y="77" text-anchor="middle" style="font-size:21px;font-weight:800;fill:#0b2545">'+fmtInt(total)+'</text><text x="80" y="96" text-anchor="middle" style="font-size:11px;fill:#5f7187">ocorrências</text></svg><div class="event-list">'+items.map(it=>'<div class="event-list-row"><i style="background:'+it.color+'"></i><span>'+it.name+'</span><b>'+fmtInt(it.count)+'</b></div>').join('')+'</div>';
 }
 function renderExecutiveInsights(){
   const box=$('executiveInsights');if(!box)return;let r=filteredRecords();const future=r.filter(x=>x.offset>=0);if(future.length)r=future;if(!r.length){box.innerHTML='<div class="chart-empty">Nenhum destaque disponível para os filtros selecionados.</div>';return}
@@ -2420,7 +2560,7 @@ function renderExecutiveInsights(){
   box.innerHTML=cards.map(c=>'<article class="insight-item '+c[0]+'"><div class="insight-label">'+c[1]+'</div><div class="insight-value">'+c[2]+'</div><div class="insight-detail">'+esc(c[3])+'</div></article>').join('');
 }
 function renderExecutiveDashboard(){renderTrendChart();renderStateChart();renderEventChart();renderExecutiveInsights()}
-function renderSummaryOnly(){renderKPIs();renderExecutiveDashboard();renderCompare();renderPressure();renderAlerts();renderExtremes()}
+function renderSummaryOnly(){const pb=$('summaryPeriodBadge');if(pb)pb.textContent=PERIOD_LABELS[filters().period]||PERIOD_LABELS.all;renderKPIs();renderExecutiveDashboard();renderCompare();renderPressure();renderAlerts();renderExtremes()}
 
 function renderAll(){ccSignature="";renderMeta();renderSummaryOnly();renderHeatmap();renderLegend();renderTable();return activeAppTab==='maps'?renderGeoMap():Promise.resolve()}
 function exportCSV(){if(!RECS.length)return;const f=filters(),head=['periodo','horizonte','offset_dias','estado','cidade','latitude','longitude','data','dia_semana','condicao','codigo_tempo','temp_min_c','temp_max_c','sensacao_min_c','sensacao_max_c','amplitude_c','precipitacao_mm','horas_precipitacao','prob_precipitacao_pct','chuva_acumulada_3d_mm','chuva_acumulada_7d_mm','vento_max_kmh','rajada_max_kmh','direcao_vento','variacao_min_c','variacao_max_c','tendencia','qtd_sinais','fonte','frio','calor','chuva_forte','mudanca_brusca','limiar_frio_c','limiar_calor_c','limiar_chuva_mm'],lines=[head.join(';')];filteredRecords().forEach(r=>{const sg=tableSignalFlags(r);lines.push([r.period,r.horizon,r.offset,r.st,q(r.city),r.lat,r.lon,fmtD(r),WD[r.wd],q(r.conditionLabel),r.wc??'',r.min,r.max,r.apparentMin??'',r.apparentMax??'',r.amp,fmt1(r.rain),r.rainHours??'',r.pp??'',r.rain3??'',r.rain7??'',r.windMax??'',r.gustMax??'',q(r.windDirLabel),r.deltaMin??'',r.deltaMax??'',q(r.trendLabel),sg.count,q(r.source),sg.cold?'SIM':'NAO',sg.heat?'SIM':'NAO',sg.rain?'SIM':'NAO',sg.shift?'SIM':'NAO',f.cold,f.heat,f.rain].join(';'))});const blob=new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='monitor_climatico_sul_detalhado_'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
