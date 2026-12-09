@@ -1784,6 +1784,144 @@ button,input,select,textarea{font-family:inherit}
 #tabTable .data-analytic .col-group-condition{min-width:180px!important;width:180px!important}
 @media(max-width:700px){#tabTable .data-analytic .col-city{width:150px!important;min-width:150px!important;max-width:150px!important}#tabTable .data-analytic .col-date{position:static!important;box-shadow:none!important}}
 </style>
+<style id="redesign-etapa-3-filtros">
+/* ==========================================================
+   Redesign — etapa 3: um só padrão para todos os filtros
+   Campo 38px · cantos 9px · texto 14px · rótulo 12px acima
+   ========================================================== */
+:root{--flt-h:38px;--flt-r:9px;--flt-b:#d3dde9;--flt-bg:#fbfcfe}
+
+/* Campos (todas as abas) */
+.executive-filter-card select,.executive-filter-card input,
+#tabMaps .maptools select,#tabMaps .maptools input,#tabMaps .cc-tools input,#tabMaps .hm-toolbar select,
+#tabTable .tbl-filters select,#tabTable .tbl-filters input:not([type=search]),#tabTable .tbl-footer select,
+#tabCities input,#tabCities select{
+  height:var(--flt-h)!important;min-height:var(--flt-h)!important;padding:0 11px!important;
+  border:1px solid var(--flt-b)!important;border-radius:var(--flt-r)!important;background-color:var(--flt-bg)!important;
+  font:400 14px/1.2 var(--font)!important;color:var(--ink)!important;box-shadow:none!important
+}
+#tabMaps .maptools input[type=search],#tabMaps .hm-city-combo,#tabTable .tbl-city-combo{height:var(--flt-h)!important;min-height:var(--flt-h)!important;border-radius:var(--flt-r)!important}
+.executive-filter-card .city-combo{height:var(--flt-h)!important;min-height:var(--flt-h)!important;border:1px solid var(--flt-b)!important;border-radius:var(--flt-r)!important;background:var(--flt-bg)!important;display:flex;align-items:center;overflow:hidden}
+.executive-filter-card .city-combo input,#tabMaps .hm-city-combo input,#tabTable .tbl-city-combo input{border:0!important;background:transparent!important;box-shadow:none!important;height:calc(var(--flt-h) - 2px)!important;min-height:0!important;font:400 14px var(--font)!important;padding:0 11px!important}
+select{cursor:pointer}
+/* Cidades escolhidas: etiquetas legíveis dentro do campo */
+.executive-filter-card .city-chip,#tabTable .city-chip,#tabMaps .city-chip{height:24px!important;min-height:0!important;padding:0 3px 0 8px!important;gap:4px!important;font:600 12px var(--font)!important;max-width:150px!important;flex:0 1 auto!important;border-radius:999px!important}
+.executive-filter-card .city-chip>span,#tabTable .city-chip>span,#tabMaps .city-chip>span{font-size:12px!important}
+.executive-filter-card .city-chip small,#tabTable .city-chip small,#tabMaps .city-chip small{font:600 11px var(--font)!important;color:#5f7187!important}
+.executive-filter-card .city-chip button,#tabTable .city-chip button,#tabMaps .city-chip button{width:18px!important;height:18px!important;font-size:14px!important;line-height:18px!important}
+#tabTable .tbl-city-combo .city-chip small{display:none!important}
+.executive-filter-card .city-chip>span,#tabTable .city-chip>span,#tabMaps .city-chip>span{min-width:28px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#summaryFilters .city-more,.executive-filter-card .city-more,#tabTable .city-more,#tabMaps .city-more{height:24px!important;padding:0 8px!important;font:700 12px var(--font)!important}
+.executive-filter-card .city-combo,#tabTable .tbl-city-combo,#tabMaps .hm-city-combo{display:flex!important;align-items:center!important;gap:6px!important;padding-left:6px!important}
+.executive-filter-card .city-combo>div,#tabTable .tbl-city-combo>div,#tabMaps .hm-city-combo>div{flex:0 1 auto!important;width:auto!important;margin:0!important;height:auto!important;min-height:0!important;max-width:70%}
+.executive-filter-card .city-combo input,#tabTable .tbl-city-combo input,#tabMaps .hm-city-combo input{flex:1 1 90px!important;min-width:90px!important;width:auto!important;padding:0 6px!important}
+
+/* Rótulos */
+.flt-label,#tabMaps .maptools label,#tabMaps .cc-tools label,#tabMaps .hm-toolbar label:not(.hm-page-size),#tabTable .tbl-filters label,#tabCities .control>label,#tabCities label{
+  display:block!important;min-height:0!important;margin:0 0 5px!important;padding:0!important;
+  font:600 12px/1.25 var(--font)!important;letter-spacing:0!important;text-transform:none!important;color:var(--label)!important;
+  white-space:nowrap;text-align:left!important
+}
+
+/* Botões de ação ao lado dos filtros */
+#tabMaps .maptools button:not(.seg button),#tabMaps .cc-tools button,#tabMaps .hm-city-row>button,#tabTable .tbl-filter-actions>button,.flt-export,#tabTable .flt-export,#tabMaps .flt-export,#tabCities form button,#exportRegisteredCities{
+  height:var(--flt-h)!important;min-height:var(--flt-h)!important;padding:0 14px!important;border-radius:var(--flt-r)!important;
+  font:600 14px var(--font)!important;white-space:nowrap;box-shadow:none!important
+}
+#tabMaps .hm-city-row>button.primary:disabled{background:#f1f5f9!important;border-color:var(--flt-b)!important;color:#7b8ea4!important;opacity:1}
+#tabMaps .hm-city-row>button.primary:not(:disabled),#tabTable #tblApply{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
+#tabMaps .hm-city-row>button:not(.primary),#tabTable #tblReset{background:#fff!important;border:1px solid var(--flt-b)!important;color:var(--ink)!important}
+.flt-export{background:#fff!important;border:1px solid var(--flt-b)!important;color:var(--accent)!important}
+.flt-export:hover{background:#eef5ff!important;border-color:var(--accent)!important}
+.flt-export::before{content:"";display:inline-block;width:14px;height:14px;margin:0 6px -2px 0;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m0 0-5-5m5 5 5-5M4 21h16'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m0 0-5-5m5 5 5-5M4 21h16'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* Seletores em botões (Estado / Métrica) com a mesma altura dos campos */
+#tabMaps .flt-seg .seg{display:inline-flex!important;height:var(--flt-h);border:1px solid var(--flt-b)!important;border-radius:var(--flt-r)!important;overflow:hidden;background:#fff}
+#tabMaps .flt-seg .seg button{height:100%!important;min-height:0!important;padding:0 13px!important;border:0!important;border-radius:0!important;font:600 14px var(--font)!important;color:var(--label)!important;background:transparent!important;box-shadow:none!important}
+#tabMaps .flt-seg .seg button+button{border-left:1px solid #e6ecf3!important}
+#tabMaps .flt-seg .seg button.on{background:var(--navy)!important;color:#fff!important}
+#tabMaps .flt-seg .seg button:not(.on):hover{background:#f1f5f9!important;color:var(--ink)!important}
+
+/* Barra do mapa */
+#tabMaps .maptools{display:flex!important;flex-wrap:wrap!important;align-items:flex-end!important;gap:12px 14px!important;padding:14px 16px!important}
+#tabMaps .maptools .control{min-width:0!important;margin:0!important}
+#tabMaps .maptools .flt-date{width:160px}
+.flt-date input,.flt-palette select{width:100%!important}#tabMaps .maptools .flt-palette{width:150px}
+#tabMaps .maptools .map-locate-control{min-width:0!important;flex:1 1 300px;max-width:420px}
+#tabMaps .map-locate-row{display:flex;gap:8px}
+#tabMaps .map-locate-row input{flex:1 1 auto;min-width:0!important}
+#tabMaps .map-locate-row button::first-letter{color:inherit!important}
+#tabMaps .maptools .hint{flex:1 1 100%;margin:0!important;font-size:12px!important;text-align:left!important;color:var(--caption)!important}
+
+/* Mapas de calor por dia */
+#tabMaps #compactClimate .cc-tools{display:flex!important;flex-wrap:wrap;align-items:flex-end!important;gap:10px 12px!important;padding:14px 16px!important}
+#tabMaps #compactClimate .cc-tools .flt-date{width:160px}
+#tabMaps #compactClimate .cc-tools button{background:#fff!important;border:1px solid var(--flt-b)!important;color:var(--ink)!important}
+.flt-step{display:inline-flex;gap:8px}
+#tabMaps #compactClimate .cc-tools .hint{align-self:center;padding-top:18px;font-size:12px!important;color:var(--caption)!important}
+
+/* Matriz: filtros numa linha, resultados (exportar, linhas, páginas) na linha de baixo */
+#tabMaps .hm-toolbar{padding:14px 16px 10px!important}
+#tabMaps .hm-filter-line{display:flex!important;flex-wrap:wrap!important;align-items:flex-end!important;gap:12px 14px!important;grid-template-columns:none!important;width:100%!important}
+#tabMaps .hm-list-control,#tabMaps .hm-sort-control,#tabMaps .paneltools .hm-city-filter{display:flex!important;flex-direction:column!important;justify-content:flex-end!important;height:auto!important;min-height:0!important;gap:0!important}
+#tabMaps .hm-filter-line>.hm-list-control:nth-child(1){width:110px}
+#tabMaps .hm-filter-line>.hm-list-control:nth-child(2){width:140px}
+#tabMaps .hm-filter-line>.hm-list-control:nth-child(3){width:200px}
+#tabMaps .hm-sort-control{width:210px}
+#tabMaps .paneltools .hm-city-filter{flex:1 1 320px!important;width:auto!important;min-width:280px!important;max-width:560px!important}
+#tabMaps .paneltools .hm-city-row{height:var(--flt-h)!important;min-height:0!important;gap:8px!important}
+#tabMaps .hm-list-control select,#tabMaps .hm-sort-control select{width:100%!important}
+#tabMaps .hm-bottom-row{display:flex!important;flex-wrap:wrap;align-items:center!important;justify-content:space-between;gap:10px 16px!important;margin:12px 0 0!important;padding-top:10px;border-top:1px solid #edf1f5}
+#tabMaps .hm-page-info{flex:1 1 300px;font-size:12px!important}
+#tabMaps .hm-pagination-controls{display:flex!important;align-items:center!important;gap:12px!important;flex-wrap:wrap;margin-left:auto}
+
+/* Resultados: "Linhas por página" ao lado do seletor, paginação padronizada */
+.hm-page-size,.tbl-page-size-inline{display:inline-flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important;height:auto!important;min-width:0!important;max-width:none!important;margin:0!important}
+.hm-page-size>span,.tbl-page-size-inline>span{font:500 13px var(--font)!important;letter-spacing:0!important;text-transform:none!important;color:var(--label)!important;white-space:nowrap}
+#hmPageSize,#tblPageSize{width:78px!important;height:34px!important;min-height:34px!important;padding:0 8px!important;font:400 14px var(--font)!important;border:1px solid var(--flt-b)!important;border-radius:var(--flt-r)!important;background:#fff!important}
+#tabMaps .pager,#tabTable .pager{display:inline-flex!important;align-items:center!important;gap:6px!important;margin:0!important}
+#tabMaps .pager button,#tabTable .pager button{width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important;padding:0!important;border:1px solid var(--flt-b)!important;border-radius:var(--flt-r)!important;background:#fff!important;box-shadow:none!important;font:600 15px var(--font)!important;color:var(--ink)!important}
+#tabMaps .pager button:disabled,#tabTable .pager button:disabled{opacity:.4}
+#tabMaps .pager span,#tabTable .pager span{min-width:96px;text-align:center;font:500 13px var(--font)!important;color:var(--label)!important}
+
+/* Base analítica */
+#tabTable .tbl-filters{gap:12px!important;padding:14px 16px!important;width:100%!important;justify-content:flex-start!important}
+#tabTable .tbl-filter{min-width:0!important}
+#tabTable .tbl-filters>.flt-state{width:110px!important}#tabTable .tbl-filters>.flt-period{width:130px!important}#tabTable .tbl-filters>.flt-date{width:140px!important}#tabTable .tbl-filters>.flt-cond{width:150px!important}#tabTable .tbl-filters>.flt-signal{width:130px!important}
+#tabTable .tbl-filters>.tbl-city-filter{flex:1 1 180px!important;min-width:170px!important;max-width:340px!important}
+#tabTable .tbl-filters>.tbl-filter,#tabTable .tbl-filters>.tbl-city-filter{height:auto!important;min-height:0!important;justify-content:flex-end!important;gap:0!important}
+#tabTable .tbl-city-selected:empty,#tabMaps .hm-city-selected:empty,#selectedCities:empty{display:none!important}
+#tabTable .tbl-footer label.tbl-page-size-inline,#tabMaps label.hm-page-size{align-items:center!important;justify-content:flex-start!important}
+#tabTable .tbl-footer label.tbl-page-size-inline{display:inline-flex!important;flex:0 0 auto!important;flex-wrap:nowrap!important;flex-direction:row!important;min-width:0!important;width:auto!important;height:auto!important}
+#tabTable .tbl-footer label.tbl-page-size-inline>span,#tabMaps label.hm-page-size>span{display:inline!important;width:auto!important}
+#tabTable .tbl-filters>.tbl-filter-actions{display:flex!important;gap:8px!important;margin-left:0!important;align-self:flex-end!important;width:auto!important;min-width:0!important;height:auto!important;min-height:0!important;flex:0 0 auto!important}
+#tabTable #tblApply,#tabTable #tblReset,#tabTable #tblExport{flex:0 0 auto!important;width:auto!important;min-width:0!important;height:var(--flt-h)!important;min-height:var(--flt-h)!important;padding:0 14px!important;margin:0!important}
+.flt-results>*{flex-shrink:0}
+#tabTable .tbl-footer{display:flex!important;flex-wrap:wrap;align-items:center!important;justify-content:space-between;gap:10px 16px!important;padding:12px 16px!important}
+.flt-results{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-left:auto}
+#tabTable .tbl-range{font-size:13px!important}
+
+/* Cadastro de cidades */
+#tabCities .registration-grid{gap:12px 14px!important;align-items:end}
+#tabCities input::placeholder{color:#8a9bb0}
+#tabCities .catalog-list .control{max-width:420px}
+#tabCities .remove-city-btn,#tabCities [data-remove-city],#registeredRows button{height:30px!important;min-height:30px!important;padding:0 10px!important;font:600 12px var(--font)!important;border-radius:8px!important;box-shadow:none!important}
+#tabCities th{font:600 12px var(--font)!important;letter-spacing:0!important;text-transform:none!important;color:var(--label)!important}
+#tabCities td{font-size:13px}
+#tabCities a{color:var(--accent);text-decoration:none;font-weight:600}
+#tabCities a:hover{text-decoration:underline}
+
+@media(max-width:700px){
+  #tabMaps .maptools .control,#tabMaps .maptools .flt-date,#tabMaps .maptools .flt-palette,#tabMaps .maptools .map-locate-control{flex:1 1 100%;width:auto;max-width:none}
+  #tabMaps .flt-seg .seg{width:100%}#tabMaps .flt-seg .seg button{flex:1}
+  #tabMaps .hm-filter-line>*,#tabMaps .hm-sort-control{flex:1 1 calc(50% - 7px)!important;width:auto!important;min-width:0!important}
+  #tabMaps .paneltools .hm-city-filter{flex:1 1 100%!important;min-width:0!important}
+  #tabTable .tbl-filter,#tabTable .flt-date{flex:1 1 calc(50% - 7px)!important;width:auto!important}
+  #tabTable .tbl-city-filter{flex:1 1 100%!important;max-width:none!important}
+  #tabTable .tbl-filter-actions{flex:1 1 100%}#tabTable .tbl-filter-actions>button{flex:1}
+  .flt-results{margin-left:0;justify-content:space-between;width:100%}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -1827,7 +1965,7 @@ button,input,select,textarea{font-family:inherit}
   <div class="control num"><label for="rainLimit" title="Chuva diária igual ou acima deste valor conta como chuva forte">Chuva a partir de</label><div class="input-unit"><input id="rainLimit" type="number" min="1" max="200" step="1" value="20"><span>mm</span></div></div>
   <div class="control wide"><label for="eventFilter">Evento</label><select id="eventFilter" title="Filtra somente os indicadores da Visão executiva"><option value="">Todos</option><option value="cold">Frio</option><option value="heat">Calor</option><option value="rain">Chuva forte</option><option value="shift">Mudança brusca</option></select></div>
   <div class="control period"><label for="periodFilter">Período</label><select id="periodFilter" title="Define somente o período analisado na Visão executiva"><option value="all">15 dias antes e depois</option><option value="past">15 dias anteriores</option><option value="next7">Hoje + próximos 7 dias</option><option value="future15">Próximos 15 dias</option></select></div>
-  <div class="control city-control"><label for="searchCity">Cidades</label><div class="city-combo summary-city-combo"><div id="selectedCities" class="city-selected-list" aria-live="polite"></div><input id="searchCity" type="search" placeholder="Ex.: PASSO FUNDO" autocomplete="off" aria-autocomplete="list" aria-controls="citySuggestions" aria-expanded="false"></div><div id="citySuggestions" class="city-suggestions" role="listbox"></div></div>
+  <div class="control city-control"><label for="searchCity">Cidades</label><div class="city-combo summary-city-combo"><div id="selectedCities" class="city-selected-list" aria-live="polite"></div><input id="searchCity" type="search" placeholder="Ex.: Passo Fundo" autocomplete="off" aria-autocomplete="list" aria-controls="citySuggestions" aria-expanded="false"></div><div id="citySuggestions" class="city-suggestions" role="listbox"></div></div>
   <div class="city-apply-wrap"><button type="button" id="applyCityFilters" class="primary city-apply" disabled>Aplicar filtros</button></div>
   </div>
 </section>
@@ -1887,10 +2025,10 @@ button,input,select,textarea{font-family:inherit}
   <section class="section">
     <h2>Mapa climático regional <span id="geoMapTag">malhas reais + pontos da lista</span></h2>
     <div class="maptools">
-      <div class="seg compact" id="geoState"><button data-st="" class="on">Todos</button><button data-st="RS">RS</button><button data-st="SC">SC</button><button data-st="PR">PR</button></div>
-      <div class="seg compact" id="geoMetric"><button data-m="cold" class="on">Frio</button><button data-m="heat">Calor</button><button data-m="rain">Precipitação</button></div>
-      <div class="control"><label>Data inicial · 7 mapas</label><input id="geoDate" type="date"></div><div class="control"><label>Paleta do mapa</label><select id="geoPalette"><option value="suave">Suave</option><option value="jornal">Jornal</option><option value="forte">Forte</option></select></div><div class="control map-locate-control"><label>Localizar cidade nos 7 mapas</label><div class="map-locate-row"><input id="mapCitySearch" type="search" list="mapCityOptions" placeholder="Digite e selecione uma cidade" autocomplete="off"><datalist id="mapCityOptions"></datalist><button type="button" id="mapLocateBtn" title="Apontar cidade nos mapas">⚑ Localizar</button></div></div>
-      <span class="hint map-source" id="geoSourceHint">Padrão: próximos 7 dias. Escolha a data inicial; use a barra horizontal para navegar pelos mapas.</span>
+      <div class="control flt-seg"><span class="flt-label">Estado</span><div class="seg compact" id="geoState" role="group" aria-label="Estado"><button data-st="" class="on">Todos</button><button data-st="RS">RS</button><button data-st="SC">SC</button><button data-st="PR">PR</button></div></div>
+      <div class="control flt-seg"><span class="flt-label">Métrica</span><div class="seg compact" id="geoMetric" role="group" aria-label="Métrica"><button data-m="cold" class="on" title="Temperatura mínima">Mínima</button><button data-m="heat" title="Temperatura máxima">Máxima</button><button data-m="rain" title="Precipitação diária">Chuva</button></div></div>
+      <div class="control flt-date"><label for="geoDate">Data inicial</label><input id="geoDate" type="date"></div><div class="control flt-palette"><label for="geoPalette">Paleta de cores</label><select id="geoPalette"><option value="suave">Suave</option><option value="jornal">Jornal</option><option value="forte">Forte</option></select></div><div class="control map-locate-control"><label for="mapCitySearch">Localizar cidade</label><div class="map-locate-row"><input id="mapCitySearch" type="search" list="mapCityOptions" placeholder="Ex.: Passo Fundo" autocomplete="off"><datalist id="mapCityOptions"></datalist><button type="button" id="mapLocateBtn" title="Destacar a cidade nos mapas">Localizar</button></div></div>
+      <span class="hint map-source" id="geoSourceHint">Mostra 7 dias a partir da data inicial.</span>
     </div>
     <div class="maparea">
       <div class="mapgrid">
@@ -1910,9 +2048,8 @@ button,input,select,textarea{font-family:inherit}
   <section class="section" id="compactClimate">
     <h2>Mapas de calor por dia <span>RS · SC · PR — comparação visual</span></h2>
     <div class="cc-tools">
-      <label>Data inicial<input id="ccDate" type="date"></label>
-      <button type="button" id="ccPrev">← 7 dias</button>
-      <button type="button" id="ccNext">7 dias →</button>
+      <div class="control flt-date"><label for="ccDate">Data inicial</label><input id="ccDate" type="date"></div>
+      <div class="flt-step"><button type="button" id="ccPrev" title="Voltar 7 dias">← 7 dias</button><button type="button" id="ccNext" title="Avançar 7 dias">7 dias →</button></div>
       <span class="hint" id="ccRange" aria-live="polite"></span>
         </div>
     <div class="cc-note">Cada coluna é um dia: máxima, mínima e precipitação. Os três estados aparecem juntos, apenas em cores. Role para os lados para comparar mais dias.</div>
@@ -1925,9 +2062,9 @@ button,input,select,textarea{font-family:inherit}
     <h2>Matriz climática por cidade <span id="hmTag"></span></h2>
     <div class="paneltools hm-toolbar">
       <div class="hm-filter-line">
-        <div class="hm-list-control"><label for="hmState">UF</label><select id="hmState"><option value="">Todos</option><option value="RS">RS</option><option value="SC">SC</option><option value="PR">PR</option></select></div>
+        <div class="hm-list-control"><label for="hmState">Estado</label><select id="hmState"><option value="">Todos</option><option value="RS">RS</option><option value="SC">SC</option><option value="PR">PR</option></select></div>
         <div class="hm-list-control"><label for="hmMetric">Métrica</label><select id="hmMetric"><option value="min">Mínima</option><option value="max">Máxima</option><option value="rain">Chuva mm</option><option value="amp">Amplitude</option><option value="delta">Variação</option></select></div>
-        <div class="hm-list-control"><label for="hmPeriod">Período</label><select id="hmPeriod"><option value="forecast">Próximos · 15 dias</option><option value="past">Anteriores · 15 dias</option><option value="all">31 dias</option></select></div>
+        <div class="hm-list-control"><label for="hmPeriod">Período</label><select id="hmPeriod"><option value="forecast">Próximos 15 dias</option><option value="past">15 dias anteriores</option><option value="all">15 dias antes e depois</option></select></div>
         <div class="hm-sort-control">
           <label for="hmSort">Ordenar</label>
           <select id="hmSort">
@@ -1940,20 +2077,19 @@ button,input,select,textarea{font-family:inherit}
         <div class="hm-city-filter">
           <label for="hmSearchCity">Cidades</label>
           <div class="hm-city-row">
-            <div class="city-combo hm-city-combo"><div id="hmSelectedCities" class="hm-city-selected" aria-live="polite"></div><input id="hmSearchCity" type="search" placeholder="Digite e selecione cidades" autocomplete="off" aria-expanded="false"></div>
+            <div class="city-combo hm-city-combo"><div id="hmSelectedCities" class="hm-city-selected" aria-live="polite"></div><input id="hmSearchCity" type="search" placeholder="Buscar cidade…" autocomplete="off" aria-expanded="false"></div>
             <button type="button" id="hmApplyCityFilter" class="primary">Aplicar</button>
             <button type="button" id="hmClearCityFilter">Limpar</button>
           </div>
           <div id="hmCitySuggestions" class="city-suggestions"></div>
         </div>
-        
-        <div class="hm-action-control"><label>&nbsp;</label><button type="button" id="hmExport" class="primary hm-export">⤓ Exportar matriz</button></div>
       </div>
       <div class="hm-bottom-row">
         <div class="hm-page-info"><span id="hmRange">Preparando cidades…</span><span class="hm-filter-count" id="hmFilterCount">Todas</span></div>
         <div class="hm-pagination-controls">
+          <button type="button" id="hmExport" class="hm-export flt-export" title="Baixar a matriz filtrada em CSV">Exportar CSV</button>
           <label class="hm-page-size" for="hmPageSize"><span>Linhas por página</span><select id="hmPageSize"><option value="25">25</option><option value="50" selected>50</option><option value="100">100</option></select></label>
-          <div class="pager"><button id="hmFirst" class="first-page" title="Voltar à primeira página">« 1ª</button><button id="hmPrev" title="Página anterior">‹</button><span id="hmPage"></span><button id="hmNext" title="Próxima página">›</button></div>
+          <div class="pager"><button id="hmFirst" class="first-page" title="Primeira página">«</button><button id="hmPrev" title="Página anterior">‹</button><span id="hmPage"></span><button id="hmNext" title="Próxima página">›</button></div>
         </div>
       </div>
     </div>
@@ -1968,17 +2104,17 @@ button,input,select,textarea{font-family:inherit}
     <h2>Base climática detalhada <span id="tblTag"></span></h2>
     <div class="tbl-summary" id="tblSummary"></div>
     <div class="tbl-filters">
-      <div class="tbl-filter"><label>UF</label><select id="tblState"><option value="">Todos</option><option>RS</option><option>SC</option><option>PR</option></select></div>
-      <div class="tbl-filter tbl-city-filter"><label for="tblCity">Cidades</label><div class="city-combo tbl-city-combo"><div id="tblSelectedCities" class="tbl-city-selected" aria-live="polite"></div><input id="tblCity" type="search" placeholder="Digite e selecione cidades" autocomplete="off" aria-autocomplete="list" aria-controls="tblCitySuggestions" aria-expanded="false"></div><div id="tblCitySuggestions" class="city-suggestions" role="listbox"></div></div>
-      <div class="tbl-filter"><label>Período</label><select id="tblPeriodLocal"><option value="all">Todos</option><option value="past">Histórico</option><option value="today">Hoje</option><option value="future">Previsão</option></select></div>
-      <div class="tbl-filter"><label>Data inicial</label><input id="tblDateFrom" type="date"></div>
-      <div class="tbl-filter"><label>Data final</label><input id="tblDateTo" type="date"></div>
-      <div class="tbl-filter"><label>Condição</label><select id="tblCondition"><option value="">Todas</option><option value="clear">Céu limpo</option><option value="cloud">Nublado</option><option value="fog">Neblina</option><option value="drizzle">Garoa</option><option value="rain">Chuva</option><option value="snow">Neve</option><option value="storm">Temporal</option></select></div>
-      <div class="tbl-filter"><label>Sinal</label><select id="tblSignal"><option value="">Todos</option><option value="any">Qualquer sinal</option><option value="none">Sem sinal</option><option value="cold">Frio</option><option value="heat">Calor</option><option value="rain">Chuva forte</option><option value="shift">Virada</option></select></div>
-      <div class="tbl-filter-actions"><button id="tblApply" class="primary">Aplicar filtros</button><button id="tblReset" type="button">Limpar filtros</button><button id="tblExport" class="tbl-export">Exportar visão</button><label class="tbl-page-size-inline" for="tblPageSize"><span>Linhas por página</span><select id="tblPageSize"><option value="25">25</option><option value="50">50</option><option value="100" selected>100</option></select></label></div>
+      <div class="tbl-filter flt-state"><label for="tblState">Estado</label><select id="tblState"><option value="">Todos</option><option>RS</option><option>SC</option><option>PR</option></select></div>
+      <div class="tbl-filter tbl-city-filter"><label for="tblCity">Cidades</label><div class="city-combo tbl-city-combo"><div id="tblSelectedCities" class="tbl-city-selected" aria-live="polite"></div><input id="tblCity" type="search" placeholder="Buscar cidade…" autocomplete="off" aria-autocomplete="list" aria-controls="tblCitySuggestions" aria-expanded="false"></div><div id="tblCitySuggestions" class="city-suggestions" role="listbox"></div></div>
+      <div class="tbl-filter flt-period"><label for="tblPeriodLocal">Período</label><select id="tblPeriodLocal"><option value="all">Todos</option><option value="past">Histórico</option><option value="today">Hoje</option><option value="future">Previsão</option></select></div>
+      <div class="tbl-filter flt-date"><label for="tblDateFrom">De</label><input id="tblDateFrom" type="date"></div>
+      <div class="tbl-filter flt-date"><label for="tblDateTo">Até</label><input id="tblDateTo" type="date"></div>
+      <div class="tbl-filter flt-cond"><label for="tblCondition">Condição do tempo</label><select id="tblCondition"><option value="">Todas</option><option value="clear">Céu limpo</option><option value="cloud">Nublado</option><option value="fog">Neblina</option><option value="drizzle">Garoa</option><option value="rain">Chuva</option><option value="snow">Neve</option><option value="storm">Temporal</option></select></div>
+      <div class="tbl-filter flt-signal"><label for="tblSignal">Sinal</label><select id="tblSignal"><option value="">Todos</option><option value="any">Qualquer sinal</option><option value="none">Sem sinal</option><option value="cold">Frio</option><option value="heat">Calor</option><option value="rain">Chuva forte</option><option value="shift">Virada</option></select></div>
+      <div class="tbl-filter-actions"><button id="tblApply" class="primary">Aplicar filtros</button><button id="tblReset" type="button">Limpar</button></div>
     </div>
     <div class="scroll tbl-scroll" id="tblScroll"><table class="data data-analytic" id="dataTable"></table></div>
-    <div class="tbl-footer"><span class="tbl-range" id="tblCount"></span><div class="pager"><button id="tblFirst" title="Primeira página">«</button><button id="tblPrev" title="Página anterior">‹</button><span id="tblPage"></span><button id="tblNext" title="Próxima página">›</button><button id="tblLast" title="Última página">»</button></div></div>
+    <div class="tbl-footer"><span class="tbl-range" id="tblCount"></span><div class="flt-results"><button id="tblExport" class="tbl-export flt-export" type="button" title="Baixar as linhas filtradas em CSV">Exportar CSV</button><label class="tbl-page-size-inline" for="tblPageSize"><span>Linhas por página</span><select id="tblPageSize"><option value="25">25</option><option value="50">50</option><option value="100" selected>100</option></select></label><div class="pager"><button id="tblFirst" title="Primeira página">«</button><button id="tblPrev" title="Página anterior">‹</button><span id="tblPage"></span><button id="tblNext" title="Próxima página">›</button><button id="tblLast" title="Última página">»</button></div></div></div>
   </section>
   </div>
 
@@ -1991,7 +2127,7 @@ button,input,select,textarea{font-family:inherit}
 <form id="cityRegistrationForm">
 <div class="registration-grid">
 <div class="control"><label for="regCity">Cidade</label><input id="regCity" required minlength="2" maxlength="100" placeholder="Ex.: Passo Fundo" autocomplete="off"></div>
-<div class="control"><label for="regUf">UF</label><select id="regUf" required><option value="">Selecione</option><option>RS</option><option>SC</option><option>PR</option></select></div>
+<div class="control"><label for="regUf">Estado</label><select id="regUf" required><option value="">Selecione</option><option>RS</option><option>SC</option><option>PR</option></select></div>
 <div class="control"><label for="regLat">Latitude</label><input id="regLat" required inputmode="decimal" placeholder="Ex.: -28,2628" autocomplete="off"></div>
 <div class="control"><label for="regLon">Longitude</label><input id="regLon" required inputmode="decimal" placeholder="Ex.: -52,4067" autocomplete="off"></div>
 </div>
@@ -2650,7 +2786,7 @@ async function renderGeoMap(){
   const from=metas[0],to=metas[metas.length-1];
   $('geoRangeLabel').textContent=pad(from.date.getDate())+'/'+pad(from.date.getMonth()+1)+' a '+pad(to.date.getDate())+'/'+pad(to.date.getMonth()+1)+' · '+metas.length+' mapas';
   $('geoMapTag').textContent=(geoState||'RS/SC/PR')+' · '+metas.length+' mapas · '+rasterMetricName();
-  $('geoSourceHint').textContent='Mapa compacto com rótulos vetoriais nítidos, inclusive em zoom de 80%. A legenda lateral mostra o significado das cores. Paleta: '+$('geoPalette').selectedOptions[0].text+'.';
+  $('geoSourceHint').textContent='Mostra 7 dias a partir da data inicial · passe o mouse no mapa para ver o valor de cada ponto.';
   const wanted=new Set(metas.map(m=>m.iso)),allRows=RECS.filter(r=>wanted.has(r.iso)&&(!geoState||r.st===geoState)&&Number.isFinite(rasterValue(r)));
   renderTop20(allRows,metas);
   renderGeoSideLegend();
