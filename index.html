@@ -1921,6 +1921,12 @@ select{cursor:pointer}
   #tabTable .tbl-filter-actions{flex:1 1 100%}#tabTable .tbl-filter-actions>button{flex:1}
   .flt-results{margin-left:0;justify-content:space-between;width:100%}
 }
+
+/* Filtros automáticos: some o botão "Aplicar", fica só "Limpar" */
+#applyCityFilters,#hmApplyCityFilter,#tblApply{display:none!important}
+#summaryFilters .city-apply-wrap{display:flex!important;gap:8px}
+#summaryReset{height:var(--flt-h)!important;min-height:var(--flt-h)!important;padding:0 14px!important;border-radius:var(--flt-r)!important;border:1px solid var(--flt-b)!important;background:#fff!important;color:var(--ink)!important;font:600 14px var(--font)!important;box-shadow:none!important}
+#summaryReset:hover,#hmClearCityFilter:hover,#tblReset:hover{background:#f1f5f9!important}
 </style>
 </head>
 <body>
@@ -1966,7 +1972,7 @@ select{cursor:pointer}
   <div class="control wide"><label for="eventFilter">Evento</label><select id="eventFilter" title="Filtra somente os indicadores da Visão executiva"><option value="">Todos</option><option value="cold">Frio</option><option value="heat">Calor</option><option value="rain">Chuva forte</option><option value="shift">Mudança brusca</option></select></div>
   <div class="control period"><label for="periodFilter">Período</label><select id="periodFilter" title="Define somente o período analisado na Visão executiva"><option value="all">15 dias antes e depois</option><option value="past">15 dias anteriores</option><option value="next7">Hoje + próximos 7 dias</option><option value="future15">Próximos 15 dias</option></select></div>
   <div class="control city-control"><label for="searchCity">Cidades</label><div class="city-combo summary-city-combo"><div id="selectedCities" class="city-selected-list" aria-live="polite"></div><input id="searchCity" type="search" placeholder="Ex.: Passo Fundo" autocomplete="off" aria-autocomplete="list" aria-controls="citySuggestions" aria-expanded="false"></div><div id="citySuggestions" class="city-suggestions" role="listbox"></div></div>
-  <div class="city-apply-wrap"><button type="button" id="applyCityFilters" class="primary city-apply" disabled>Aplicar filtros</button></div>
+  <div class="city-apply-wrap"><button type="button" id="summaryReset" class="flt-reset" title="Voltar aos filtros padrão">Limpar</button><button type="button" id="applyCityFilters" class="primary city-apply" disabled>Aplicar filtros</button></div>
   </div>
 </section>
 
@@ -2831,7 +2837,7 @@ function renderTrendChart(){
 }
 function renderStateChart(){
   const box=$('stateChart');if(!box)return;const f=filters(),records=filteredRecords(),cities=baseCities(),states=f.st?[f.st]:['RS','SC','PR'],tag=$('stateChartPeriod');
-  if(tag)tag.textContent=PERIOD_LABELS[f.period]||PERIOD_LABELS.all;
+  if(tag)tag.textContent=({all:'31 dias',past:'15 dias anteriores',next7:'próximos 7 dias',future15:'próximos 15 dias'})[f.period]||'31 dias';
   const signals=[['cold','Frio','mínima abaixo de '+f.cold+' °C',x=>x.min<f.cold],['heat','Calor','máxima a partir de '+f.heat+' °C',x=>x.max>=f.heat],['rain','Chuva forte','a partir de '+f.rain+' mm/dia',x=>x.rain>=f.rain]];
   box.innerHTML=(h=>h?'<p class="state-legend">Barra: % dos dias com sinal · à direita: cidades atingidas</p>'+h:'<div class="chart-empty">Sem dados regionais.</div>')(states.map(st=>{const r=records.filter(x=>x.st===st),total=new Set(cities.filter(x=>x.st===st).map(x=>x.city)).size||new Set(r.map(x=>x.city)).size;if(!total)return'';
     const rows=signals.map(([cls,label,hint,test])=>{const hits=r.filter(test),n=new Set(hits.map(x=>x.city)).size,p=pct(hits.length,r.length);return'<div class="state-bar '+cls+'" title="'+esc(label+' ('+hint+'): '+p+'% dos dias-cidade do período, em '+n+' de '+total+' cidades')+'"><span>'+label+'</span><div class="state-bar-track"><i style="width:'+p+'%"></i></div><strong>'+p+'%</strong><em>'+fmtInt(n)+' de '+fmtInt(total)+' cid.</em></div>'}).join('');
@@ -2997,6 +3003,31 @@ initAppTabs();renderSelectedCities();renderHmSelectedCities();renderTblSelectedC
  });
  renderRegistered();
 })();
-</script></body>
+</script><script id="filtros-automaticos">
+/* Filtros aplicados automaticamente em todas as abas (sem botão "Aplicar"). */
+(function(){
+  const debounce=(fn,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms)}};
+  const keys=list=>(list||[]).map(x=>x.st+'|'+x.city).join(',');
+  function iniciar(){
+    if(typeof updateCityApplyState!=='function'||!$('summaryFilters'))return;
+    /* Visão executiva */
+    const original=updateCityApplyState;
+    const aplicarResumo=debounce(()=>{if(keys(selectedCities)!==keys(appliedCities)||!sameFilterValues(readFilterControls(),appliedFilterValues))applySelectedCityFilters()},350);
+    updateCityApplyState=function(){original.apply(this,arguments);aplicarResumo()};
+    ['coldLimit','heatLimit','rainLimit'].forEach(id=>$(id).addEventListener('input',()=>updateCityApplyState()));
+    $('summaryReset').addEventListener('click',()=>{$('filterState').value='';$('coldLimit').value=13;$('heatLimit').value=26;$('rainLimit').value=20;$('eventFilter').value='';$('periodFilter').value='all';$('searchCity').value='';selectedCities=[];closeCitySuggestions();renderSelectedCities();updateCityApplyState()});
+    /* Matriz: cidades */
+    const aplicarMatriz=debounce(()=>{if(keys(hmSelectedCities)!==keys(hmAppliedCities))applyHmCityFilters()},200);
+    new MutationObserver(aplicarMatriz).observe($('hmSelectedCities'),{childList:true,subtree:true});
+    /* Base analítica */
+    const campos=['tblState','tblPeriodLocal','tblDateFrom','tblDateTo','tblCondition','tblSignal'];
+    const aplicarTabela=debounce(()=>{const f=tblLocalFilters||{};const mudou=keys(tblSelectedCities)!==keys(tblAppliedCities)||f.state!==$('tblState').value||f.period!==$('tblPeriodLocal').value||f.dateFrom!==$('tblDateFrom').value||f.dateTo!==$('tblDateTo').value||f.condition!==$('tblCondition').value||f.signal!==$('tblSignal').value;if(mudou){tblAppliedCities=tblSelectedCities.map(x=>({city:x.city,st:x.st}));tblLocalFilters=readTableFilters();tblPage=1;tblExpandedKey='';renderTable()}},200);
+    campos.forEach(id=>$(id).addEventListener('change',aplicarTabela));
+    new MutationObserver(aplicarTabela).observe($('tblSelectedCities'),{childList:true,subtree:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar);else iniciar();
+})();
+</script>
+</body>
 </html>
 
