@@ -2,6 +2,10 @@ name: Atualizar clima e publicar
 on:
   push:
     branches: [main]
+  schedule:
+    # Segunda coleta do dia (09:40 de Brasília). A rodada das 7h ainda não tem o
+    # último dia (D+15) completo; esta passada só consulta as cidades com pendência.
+    - cron: '40 12 * * *'
   issues:
     types: [opened, reopened]
   workflow_dispatch:
