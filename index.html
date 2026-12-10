@@ -2922,7 +2922,7 @@ function ccColor(value,metric){
   return hexRgb(colors[colors.length-1]);
 }
 /* Mapinhas por dia: capitais com o valor do dia e a cidade de maior valor (mínima, máxima ou chuva). */
-const CC_CAPITALS=[{st:'RS',city:'PORTO ALEGRE',code:'POA'},{st:'SC',city:'FLORIANOPOLIS',code:'FLN'},{st:'PR',city:'CURITIBA',code:'CWB'}];
+const CC_CAPITALS=[{st:'RS',city:'PORTO ALEGRE',code:'POA'},{st:'SC',city:'FLORIANOPOLIS',code:'FLOR'},{st:'PR',city:'CURITIBA',code:'CTBA'}];
 function ccValueText(v,metric){return metric.key==='rain'?Math.round(v)+' mm':Math.round(v)+'°'}
 function ccLabel(ctx,text,x,y,align,color){ctx.font='700 21px Inter,"Segoe UI",Arial,sans-serif';ctx.textAlign=align;ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle='rgba(255,255,255,.95)';ctx.strokeText(text,x,y);ctx.fillStyle=color;ctx.fillText(text,x,y)}
 function drawCcMarkers(ctx,p,rows,metric,captionEl){
@@ -2960,7 +2960,7 @@ async function renderCompactClimate(force=false){
       const label=(i===0&&m.key!=='rain'?'≤ ':i===ticks.length-1?'≥ ':'')+v;
       return '<div class="cc-swatch" title="'+m.name+': '+label+' '+m.unit+'"><i style="background:rgb('+ccColor(v,m).join(',')+')"></i><span>'+label+'</span></div>';
     }).join('')+'</div><div class="cc-legend-caption">'+ticks.length+' referências de cor · valores em '+m.unit+'</div></div>';
-  }).join('')+'<div class="cc-marker-legend"><span><i class="cc-dot"></i>Capital e valor do dia: POA Porto Alegre · FLN Florianópolis · CWB Curitiba</span><span><i class="cc-tri"></i>Cidade com o maior valor do dia (nome abaixo do mapa)</span></div>';
+  }).join('')+'<div class="cc-marker-legend"><span><i class="cc-dot"></i>Capital e valor do dia: POA Porto Alegre · FLOR Florianópolis · CTBA Curitiba</span><span><i class="cc-tri"></i>Cidade com o maior valor do dia (nome abaixo do mapa)</span></div>';
   box.innerHTML=metas.map(m=>{const special=ccSpecialText(m),dayClass=ccDateClass(m);return '<article class="cc-day" data-iso="'+m.iso+'"><div class="cc-date '+dayClass+'" data-iso="'+m.iso+'" title="Abrir esta data no mapa grande">'+WDS[m.date.getDay()]+' · '+pad(m.date.getDate())+'/'+pad(m.date.getMonth()+1)+(special?'<span class="cc-special">'+special+'</span>':'')+'<small>'+(m.offset<0?'Histórico':m.offset===0?'Hoje':'Previsão')+' · clique para abrir no mapa grande</small></div>'+CC_METRICS.map(k=>'<figure class="cc-map" data-iso="'+m.iso+'" data-metric="'+k.key+'" title="Abrir '+k.name+' desta data no mapa grande"><figcaption>'+k.name+'</figcaption><canvas width="360" height="340" aria-label="'+k.name+' nos três estados em '+m.iso+'"></canvas><div class="cc-extreme"></div></figure>').join('')+'</article>'}).join('');box.scrollLeft=0;
   try{
     await loadStateGeometry();if(token!==ccToken)return;
