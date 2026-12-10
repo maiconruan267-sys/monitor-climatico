@@ -2967,10 +2967,8 @@ function drawCcMarkers(ctx,p,rows,metric,captionEl){
   const bests=['PR','SC','RS'].map(st=>{const rs=rows.filter(r=>r.st===st);return rs.length?rs.reduce((a,r)=>r[key]>a[key]?r:a,rs[0]):null}).filter(Boolean);
   bests.forEach(b=>pts.push({r:b,shape:'tri',color:'#dc2626',text:'#b91c1c',cap:false}));
   pts.forEach(o=>{[o.x,o.y]=projectLonLat(o.r.lon,o.r.lat,p);o.value=num(o.r[key])});
-  /* canto: só símbolo e sigla das capitais (sem valor) */
-  let boxRect=null;
-  if(box){box.innerHTML=pts.filter(o=>o.cap).map(o=>'<span title="'+esc(cityName(o.r.st,o.r.city)+': '+(key==='rain'?fmt1(o.r[key])+' mm':fmt1(o.r[key])+' °C'))+'"><i class="cc-sym '+o.shape+'"></i>'+esc(o.code)+'</span>').join('');box.title='';placeCcValues(fig);
-    const cw=ctx.canvas.clientWidth||W,k=W/cw;boxRect={x1:0,y1:0,x2:(box.offsetLeft-ctx.canvas.offsetLeft+box.offsetWidth)*k+4,y2:(box.offsetTop-ctx.canvas.offsetTop+box.offsetHeight)*k+4}}
+  /* sem quadro no canto: a legenda acima dos mapinhas já explica cada símbolo */
+  const boxRect=null;if(box)box.innerHTML='';
   /* desenha símbolos (capitais primeiro; triângulo por cima se for a mesma cidade) */
   pts.filter(o=>o.cap).forEach(o=>ccSymbol(ctx,o.shape,o.x,o.y,o.color));pts.filter(o=>!o.cap).forEach(o=>ccSymbol(ctx,o.shape,o.x,o.y,o.color));
   /* valor ao lado de cada símbolo, sem encostar em outro valor, símbolo ou no quadro */
