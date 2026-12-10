@@ -1939,7 +1939,6 @@ select{cursor:pointer}
 #compactClimate .cc-values .cc-caps.com-sigla{gap:0 7px;font-size:.86em;line-height:1.08}
 #compactClimate .cc-values .cc-caps span{gap:3px}
 #compactClimate .cc-values .cc-sym.red{background:#dc2626}
-#compactClimate .cc-extreme{display:none!important}
 
 #compactClimate .cc-map{position:relative}
 #compactClimate .cc-values{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:1px;pointer-events:auto;font-weight:700;line-height:1.2;color:#0b2545;font-family:var(--font);font-variant-numeric:tabular-nums}
@@ -2959,41 +2958,20 @@ function ccAbbrev(name,fits){if(fits(name))return name;const CONN=/^(d[aeo]s?|e)
   const p=pre.length?pre.join('')+' ':'',V=/[aeiouáéíóúâêôãõà]$/i;for(let n=last.length-1;n>=2;n--){const cut=last.slice(0,n);if(n>3&&V.test(cut))continue;s=p+cut+'.';if(fits(s))return s}
   return s}
 function drawCcMarkers(ctx,p,rows,metric,captionEl){
-  if(captionEl)captionEl.innerHTML='';
   const fig=ctx.canvas.parentElement,box=fig&&fig.querySelector('.cc-values');
-  if(!rows.length){if(box)box.innerHTML='';return}
+  if(!rows.length){if(captionEl)captionEl.innerHTML='';if(box)box.innerHTML='';return}
   const W=ctx.canvas.width,H=ctx.canvas.height,key=metric.key,num=v=>key==='rain'?String(Math.round(v)):Math.round(v)+'°';
-  /* borda esquerda do desenho em cada altura (antes dos símbolos), para o quadro de cidades não encostar no mapa */
-  const img=ctx.getImageData(0,0,W,H).data,edge=y=>{for(let x=0;x<W;x++)if(img[(Math.max(0,Math.min(H-1,Math.round(y)))*W+x)*4+3]>10)return x;return W};
-  /* um símbolo por estado: preto na capital, vermelho na cidade de maior valor */
+  /* no mapa: símbolo preto na capital e triângulo vermelho na cidade de maior valor de cada estado, com o valor ao lado */
   const pts=[];
-  for(const cap of CC_CAPITALS){const rs=rows.filter(r=>r.st===cap.st);if(!rs.length)continue;
-    const c=rs.find(r=>norm(r.city)===cap.city),b=rs.reduce((a,r)=>r[key]>a[key]?r:a,rs[0]);
-    if(c)pts.push({r:c,shape:cap.shape,color:'#0b2545',text:'#0b2545',label:cap.code,full:cityName(c.st,c.city),cap:true});
-    pts.push({r:b,shape:cap.shape,color:'#dc2626',text:'#b91c1c',label:cityName(b.st,b.city),full:cityName(b.st,b.city),cap:false})}
+  for(const cap of CC_CAPITALS){const c=rows.find(r=>r.st===cap.st&&norm(r.city)===cap.city);if(c)pts.push({r:c,shape:cap.shape,color:'#0b2545',text:'#0b2545',code:cap.code,cap:true})}
+  const bests=['PR','SC','RS'].map(st=>{const rs=rows.filter(r=>r.st===st);return rs.length?rs.reduce((a,r)=>r[key]>a[key]?r:a,rs[0]):null}).filter(Boolean);
+  bests.forEach(b=>pts.push({r:b,shape:'tri',color:'#dc2626',text:'#b91c1c',cap:false}));
   pts.forEach(o=>{[o.x,o.y]=projectLonLat(o.r.lon,o.r.lat,p);o.value=num(o.r[key])});
-  /* canto do mapinha: capitais em cima só com o símbolo (sigla apenas na primeira coluna); embaixo as cidades do dado, abreviadas se não couberem */
+  /* canto: só símbolo e sigla das capitais (sem valor) */
   let boxRect=null;
-  if(box){const day=fig.closest('.cc-day'),first=!!day&&day===day.parentElement.firstElementChild;
-    const tip=o=>esc(o.full+' ('+o.r.st+'): '+(key==='rain'?fmt1(o.r[key])+' mm':fmt1(o.r[key])+' °C'));
-    const caps=pts.filter(o=>o.cap),dados=pts.filter(o=>!o.cap);
-    box.innerHTML=(caps.length?'<div class="cc-caps'+(first?' com-sigla':'')+'">'+caps.map(o=>'<span class="cap" title="'+tip(o)+'"><i class="cc-sym '+o.shape+'"></i>'+(first?'<em>'+esc(o.label)+'</em>':'')+'</span>').join('')+'</div>':'')
-      +dados.map(o=>'<span class="dado" title="'+tip(o)+'"><i class="cc-sym '+o.shape+' red"></i><em>'+esc(o.label)+'</em></span>').join('');
-    box.title='';placeCcValues(fig);
-    const cs=getComputedStyle(box),fs=parseFloat(cs.fontSize)||11,mctx=ccMeasureCtx();mctx.font='600 '+fs+'px '+cs.fontFamily;
-    const cw=ctx.canvas.clientWidth||W,k=W/cw,top0=box.offsetTop-ctx.canvas.offsetTop,left0=box.offsetLeft-ctx.canvas.offsetLeft;let bottom=0,right=0;
-    const room=sp=>{const y1=(top0+sp.offsetTop)*k,y2=(top0+sp.offsetTop+sp.offsetHeight)*k;let lim=W;for(let y=y1-6;y<=y2+6;y+=2)lim=Math.min(lim,edge(y));return Math.max(30,(lim-12)/k-left0-3)};
-    [...box.children].forEach(sp=>{let maxW=room(sp);
-      if(sp.classList.contains('cc-caps')){for(let i=0;i<3;i++){sp.style.maxWidth=maxW+'px';const m2=room(sp);if(m2>=maxW-.5)break;maxW=m2}}
-      const y1=(top0+sp.offsetTop)*k,y2=(top0+sp.offsetTop+sp.offsetHeight)*k;
-      if(sp.classList.contains('dado')){sp.style.maxWidth=maxW+'px';const em=sp.querySelector('em'),full=em.textContent;let txt=full;
-        /* tenta no tamanho normal; se a abreviação ficar curta demais (ex.: "B. Qu."), reduz um pouco a letra só dessa linha */
-        for(const f of [1,.9,.82]){const size=Math.max(Math.min(fs,8.5),fs*f),rm=maxW-size*.62-6;mctx.font='600 '+size+'px '+cs.fontFamily;txt=ccAbbrev(full,t=>mctx.measureText(t).width<=rm);
-          if(mctx.measureText(txt).width<=rm&&!/(^|[ .])[^ .]{1,2}\.$/.test(txt)){sp.style.fontSize=f<1?size.toFixed(1)+'px':'';break}sp.style.fontSize=size.toFixed(1)+'px'}
-        em.textContent=txt}
-      bottom=Math.max(bottom,y2);right=Math.max(right,(left0+Math.min(sp.offsetWidth,maxW))*k)});
-    boxRect={x1:0,y1:0,x2:right+4,y2:bottom+4}}
-  /* desenha símbolos (capitais primeiro; vermelho por cima se for a mesma cidade) */
+  if(box){box.innerHTML=pts.filter(o=>o.cap).map(o=>'<span title="'+esc(cityName(o.r.st,o.r.city)+': '+(key==='rain'?fmt1(o.r[key])+' mm':fmt1(o.r[key])+' °C'))+'"><i class="cc-sym '+o.shape+'"></i>'+esc(o.code)+'</span>').join('');box.title='';placeCcValues(fig);
+    const cw=ctx.canvas.clientWidth||W,k=W/cw;boxRect={x1:0,y1:0,x2:(box.offsetLeft-ctx.canvas.offsetLeft+box.offsetWidth)*k+4,y2:(box.offsetTop-ctx.canvas.offsetTop+box.offsetHeight)*k+4}}
+  /* desenha símbolos (capitais primeiro; triângulo por cima se for a mesma cidade) */
   pts.filter(o=>o.cap).forEach(o=>ccSymbol(ctx,o.shape,o.x,o.y,o.color));pts.filter(o=>!o.cap).forEach(o=>ccSymbol(ctx,o.shape,o.x,o.y,o.color));
   /* valor ao lado de cada símbolo, sem encostar em outro valor, símbolo ou no quadro */
   const pad=2,taken=[],hit=(a,b)=>a.x1<b.x2&&a.x2>b.x1&&a.y1<b.y2&&a.y2>b.y1,inside=b=>b.x1>=2&&b.y1>=2&&b.x2<=W-2&&b.y2<=H-2;
@@ -3011,7 +2989,15 @@ function drawCcMarkers(ctx,p,rows,metric,captionEl){
   if(total<bestTotal){bestTotal=total;placed=got}if(total===0)break}
   placed.forEach(l=>ccLabel(ctx,l.o.value,l.left,l.cy,'left',l.o.text,l.size));
   ctx.canvas.__ccBoxes={labels:placed.map(l=>({t:l.o.value,...l.b})),marks:pts.map(o=>o.mark),own:placed.map(l=>l.o.mark),box:boxRect};
+  /* embaixo do mapa: triângulo, valor e cidade de cada estado; nome longo é abreviado para caber */
+  if(captionEl){const val=v=>key==='rain'?fmt1(v)+' mm':fmt1(v)+' °C',name=key==='rain'?'Maior chuva':key==='min'?'Maior mínima':'Maior máxima';
+    captionEl.innerHTML='<div class="cc-extreme-title">'+name+' por estado</div>'+bests.map(b=>'<div class="cc-extreme-row" title="'+esc(cityName(b.st,b.city)+' ('+b.st+'): '+val(b[key]))+'"><i class="cc-tri"></i><b>'+val(b[key])+'</b><span>'+esc(cityName(b.st,b.city))+' ('+b.st+')</span></div>').join('');
+    fitCcExtreme(captionEl)}
 }
+/* abrevia o nome da cidade na lista de baixo até caber na largura da linha (nome completo fica no title) */
+function fitCcExtreme(el){const rows=[...el.querySelectorAll('.cc-extreme-row')];if(!rows.length)return;const mctx=ccMeasureCtx();mctx.font=getComputedStyle(rows[0].querySelector('span')).font;
+  rows.forEach(r=>{const m=r.title.match(/^(.*) \((..)\):/),sp=r.querySelector('span');if(!m||!sp)return;const suf=' ('+m[2]+')';sp.textContent=m[1]+suf;const room=sp.clientWidth;if(!room||sp.scrollWidth<=room+1)return;sp.textContent=ccAbbrev(m[1],t=>mctx.measureText(t+suf).width<=room-1)+suf})}
+if(!window.__ccExtremeResize){window.__ccExtremeResize=true;let t=0;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>document.querySelectorAll('#ccMaps .cc-extreme').forEach(fitCcExtreme),150)})}
 /* posiciona o quadro de valores sobre o canto do mapinha, com letra proporcional ao tamanho do mapa */
 function placeCcValues(fig){const cv=fig.querySelector('canvas'),box=fig.querySelector('.cc-values');if(!cv||!box)return;const w=cv.clientWidth||191;box.style.left=(cv.offsetLeft+2)+'px';box.style.top=(cv.offsetTop+3)+'px';box.style.fontSize=Math.max(9,Math.min(12,w*.056)).toFixed(1)+'px'}
 if(!window.__ccValuesResize){window.__ccValuesResize=true;addEventListener('resize',()=>document.querySelectorAll('#ccMaps .cc-map').forEach(placeCcValues))}
@@ -3041,7 +3027,7 @@ async function renderCompactClimate(force=false){
       const label=(i===0&&m.key!=='rain'?'≤ ':i===ticks.length-1?'≥ ':'')+v;
       return '<div class="cc-swatch" title="'+m.name+': '+label+' '+m.unit+'"><i style="background:rgb('+ccColor(v,m).join(',')+')"></i><span>'+label+'</span></div>';
     }).join('')+'</div><div class="cc-legend-caption">'+ticks.length+' referências de cor · valores em '+m.unit+'</div></div>';
-  }).join('')+'<div class="cc-marker-legend"><span><i class="cc-sym diamond"></i>PR</span><span><i class="cc-sym square"></i>SC</span><span><i class="cc-dot"></i>RS</span><span><b>Preto:</b> capital (CTBA Curitiba · FLOR Florianópolis · POA Porto Alegre)</span><span><b style="color:#b91c1c">Vermelho:</b> cidade de maior valor do dia no estado</span><span class="cc-marker-note">Valor ao lado de cada símbolo. No canto: capitais em cima (sigla só na primeira coluna) e, embaixo, a cidade de maior valor de cada estado, abreviada quando o nome é longo.</span></div>';
+  }).join('')+'<div class="cc-marker-legend"><span><i class="cc-sym diamond"></i>CTBA Curitiba</span><span><i class="cc-sym square"></i>FLOR Florianópolis</span><span><i class="cc-dot"></i>POA Porto Alegre</span><span><i class="cc-tri"></i>Maior valor do dia em cada estado (cidades abaixo do mapa)</span><span class="cc-marker-note">Os valores aparecem ao lado de cada símbolo no mapinha.</span></div>';
   box.innerHTML=metas.map(m=>{const special=ccSpecialText(m),dayClass=ccDateClass(m);return '<article class="cc-day" data-iso="'+m.iso+'"><div class="cc-date '+dayClass+'" data-iso="'+m.iso+'" title="Abrir esta data no mapa grande">'+WDS[m.date.getDay()]+' · '+pad(m.date.getDate())+'/'+pad(m.date.getMonth()+1)+(special?'<span class="cc-special">'+special+'</span>':'')+'<small>'+(m.offset<0?'Histórico':m.offset===0?'Hoje':'Previsão')+' · clique para abrir no mapa grande</small></div>'+CC_METRICS.map(k=>'<figure class="cc-map" data-iso="'+m.iso+'" data-metric="'+k.key+'" title="Abrir '+k.name+' desta data no mapa grande"><figcaption>'+k.name+(k.key==='rain'?' (mm)':'')+'</figcaption><canvas width="360" height="340" aria-label="'+k.name+' nos três estados em '+m.iso+'"></canvas><div class="cc-values"></div><div class="cc-extreme"></div></figure>').join('')+'</article>'}).join('');box.scrollLeft=0;
   try{
     await loadStateGeometry();if(token!==ccToken)return;
