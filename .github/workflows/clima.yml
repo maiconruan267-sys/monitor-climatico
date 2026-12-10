@@ -71,7 +71,7 @@ jobs:
         run: |
           mkdir -p public/_sistema
           cp index.html .nojekyll public/
-          cp _sistema/dados_clima.js _sistema/malhas.js _sistema/locais.js public/_sistema/
+          cp _sistema/dados_clima.js _sistema/malhas.js _sistema/locais.js _sistema/nomes_cidades.js public/_sistema/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
