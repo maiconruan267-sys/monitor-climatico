@@ -1932,9 +1932,20 @@ select{cursor:pointer}
 #tabMaps .geo-pending-msg small{max-width:260px;font:500 12px/1.4 var(--font);color:#6a7d92}
 
 /* Mapinhas por dia: marcadores */
+#compactClimate .cc-map{position:relative}
+#compactClimate .cc-values{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:1px;pointer-events:auto;font-weight:700;line-height:1.2;color:#0b2545;font-family:var(--font);font-variant-numeric:tabular-nums}
+#compactClimate .cc-values span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff}
+#compactClimate .cc-values span.best{color:#b91c1c}
+#compactClimate .cc-values .cc-sym,#compactClimate .cc-values .cc-dot{width:.62em;height:.62em;box-shadow:0 0 0 1.5px #fff}
+#compactClimate .cc-values .cc-sym.diamond{width:.55em;height:.55em}
+#compactClimate .cc-values .cc-sym.circle{border-radius:50%}
+#compactClimate .cc-values .cc-sym.tri{width:0;height:0;background:none;box-shadow:none;border-left:.36em solid transparent;border-right:.36em solid transparent;border-bottom:.64em solid #dc2626}
+
 #compactClimate .cc-extreme{display:flex;align-items:flex-start;gap:5px;min-height:30px;padding:4px 6px 6px;font:500 11.5px/1.3 var(--font);color:#334155;text-align:left}
 #compactClimate .cc-extreme b{font-weight:700;color:#b91c1c}
 .cc-tri{display:inline-block;flex:0 0 auto;width:0;height:0;margin-top:2px;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:9px solid #dc2626}
+.cc-sym{display:inline-block;flex:0 0 auto;width:9px;height:9px;background:#0b2545;box-shadow:0 0 0 2px #fff,0 0 0 3px #cbd5e1}.cc-sym.diamond{transform:rotate(45deg);width:8px;height:8px}
+#compactClimate .cc-marker-note{color:#6a7d92}
 .cc-dot{display:inline-block;flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:#0b2545;box-shadow:0 0 0 2px #fff,0 0 0 3px #cbd5e1}
 #compactClimate .cc-marker-legend{display:flex;flex-wrap:wrap;gap:6px 18px;flex-basis:100%;padding:6px 2px 0;font:500 12px var(--font);color:#4f647b}
 #compactClimate .cc-marker-legend span{display:inline-flex;align-items:center;gap:7px}
@@ -2922,25 +2933,31 @@ function ccColor(value,metric){
   return hexRgb(colors[colors.length-1]);
 }
 /* Mapinhas por dia: capitais com o valor do dia e a cidade de maior valor (mínima, máxima ou chuva). */
-const CC_CAPITALS=[{st:'RS',city:'PORTO ALEGRE',code:'POA'},{st:'SC',city:'FLORIANOPOLIS',code:'FLOR'},{st:'PR',city:'CURITIBA',code:'CTBA'}];
-function ccValueText(v,metric){return metric.key==='rain'?Math.round(v)+' mm':Math.round(v)+'°'}
-function ccLabel(ctx,text,x,y,align,color){ctx.font='700 21px Inter,"Segoe UI",Arial,sans-serif';ctx.textAlign=align;ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle='rgba(255,255,255,.95)';ctx.strokeText(text,x,y);ctx.fillStyle=color;ctx.fillText(text,x,y)}
+const CC_CAPITALS=[{st:'PR',city:'CURITIBA',code:'CTBA',shape:'diamond'},{st:'SC',city:'FLORIANOPOLIS',code:'FLOR',shape:'square'},{st:'RS',city:'PORTO ALEGRE',code:'POA',shape:'circle'}];
+function ccValueText(v,metric){return metric.key==='rain'?Math.round(v)+'mm':Math.round(v)+'°'}
+function ccLabel(ctx,text,x,y,align,color,size=21){ctx.font='700 '+size+'px Inter,"Segoe UI",Arial,sans-serif';ctx.textAlign=align;ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle='rgba(255,255,255,.95)';ctx.strokeText(text,x,y);ctx.fillStyle=color;ctx.fillText(text,x,y)}
 function drawCcMarkers(ctx,p,rows,metric,captionEl){
   if(!rows.length){if(captionEl)captionEl.textContent='';return}
-  const W=ctx.canvas.width,key=metric.key;
-  const best=rows.reduce((a,r)=>r[key]>a[key]?r:a,rows[0]);
-  for(const cap of CC_CAPITALS){
-    const r=rows.find(x=>x.st===cap.st&&norm(x.city)===cap.city);if(!r)continue;
-    const [x,y]=projectLonLat(r.lon,r.lat,p);
-    ctx.beginPath();ctx.arc(x,y,6.5,0,Math.PI*2);ctx.fillStyle='#0b2545';ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle='#fff';ctx.stroke();
-    const text=cap.code+' '+ccValueText(r[key],metric);ctx.font='700 21px Inter,"Segoe UI",Arial,sans-serif';const tw=ctx.measureText(text).width,right=x+12+tw<W-4;
-    ccLabel(ctx,text,right?x+12:x-12,y,right?'left':'right','#0b2545');
-  }
-  const [bx,by]=projectLonLat(best.lon,best.lat,p);
-  ctx.beginPath();ctx.moveTo(bx,by-11);ctx.lineTo(bx+9.5,by+6);ctx.lineTo(bx-9.5,by+6);ctx.closePath();ctx.fillStyle='#dc2626';ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle='#fff';ctx.stroke();
-  {const t=ccValueText(best[key],metric);ctx.font='700 21px Inter,"Segoe UI",Arial,sans-serif';const tw=ctx.measureText(t).width,H=ctx.canvas.height,lx=Math.min(W-tw/2-6,Math.max(tw/2+6,bx)),ly=by-24<16?Math.min(H-14,by+28):by-24;ccLabel(ctx,t,lx,ly,'center','#b91c1c')}
+  const key=metric.key,best=rows.reduce((a,r)=>r[key]>a[key]?r:a,rows[0]),[bx,by]=projectLonLat(best.lon,best.lat,p);
+  /* no mapa: só os símbolos (um por capital + triângulo da cidade de maior valor) */
+  const items=[];
+  for(const cap of CC_CAPITALS){const r=rows.find(x=>x.st===cap.st&&norm(x.city)===cap.city);if(!r)continue;const [x,y]=projectLonLat(r.lon,r.lat,p);ccSymbol(ctx,cap.shape,x,y,'#0b2545');items.push({shape:cap.shape,color:'#0b2545',text:cap.code+' '+(key==='rain'?Math.round(r[key]):ccValueText(r[key],metric))})}
+  ccSymbol(ctx,'tri',bx,by,'#dc2626');
+  /* valores no canto superior esquerdo (área vazia, a oeste do PR), como texto da página para ficar nítido */
+  const fig=ctx.canvas.parentElement,box=fig&&fig.querySelector('.cc-values');
+  if(box){box.innerHTML=items.map(it=>'<span class="'+(it.shape==='tri'?'best':'')+'"><i class="cc-sym '+it.shape+'"></i>'+esc(it.text)+'</span>').join('');box.title='Valores do dia nas capitais';placeCcValues(fig)}
   if(captionEl){const val=key==='rain'?fmt1(best[key])+' mm':fmt1(best[key])+' °C';captionEl.innerHTML='<i class="cc-tri"></i><span><b>Maior '+(key==='rain'?'chuva':key==='min'?'mínima':'máxima')+':</b> '+esc(cityName(best.st,best.city))+' ('+best.st+') '+val+'</span>';captionEl.title=cityName(best.st,best.city)+' - '+best.st+': '+val}
 }
+/* posiciona o quadro de valores sobre o canto do mapinha, com letra proporcional ao tamanho do mapa */
+function placeCcValues(fig){const cv=fig.querySelector('canvas'),box=fig.querySelector('.cc-values');if(!cv||!box)return;const w=cv.clientWidth||191;box.style.left=(cv.offsetLeft+2)+'px';box.style.top=(cv.offsetTop+3)+'px';box.style.fontSize=Math.max(9,Math.min(12,w*.056)).toFixed(1)+'px'}
+if(!window.__ccValuesResize){window.__ccValuesResize=true;addEventListener('resize',()=>document.querySelectorAll('#ccMaps .cc-map').forEach(placeCcValues))}
+/* símbolos: círculo (POA), quadrado (FLOR), losango (CTBA), triângulo (maior valor) */
+function ccSymbol(ctx,shape,x,y,color,scale=1){const r=7.5*scale;ctx.save();ctx.beginPath();
+  if(shape==='circle')ctx.arc(x,y,r,0,Math.PI*2);
+  else if(shape==='square')ctx.rect(x-r*.9,y-r*.9,r*1.8,r*1.8);
+  else if(shape==='diamond'){ctx.moveTo(x,y-r*1.25);ctx.lineTo(x+r*1.1,y);ctx.lineTo(x,y+r*1.25);ctx.lineTo(x-r*1.1,y);ctx.closePath()}
+  else{ctx.moveTo(x,y-r*1.45);ctx.lineTo(x+r*1.25,y+r*.8);ctx.lineTo(x-r*1.25,y+r*.8);ctx.closePath()}
+  ctx.fillStyle=color;ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle='#fff';ctx.stroke();ctx.restore()}
 async function renderCompactClimate(force=false){
   const box=$('ccMaps');if(!box)return;
   if(!DAYMETA.length){box.innerHTML='<div class="empty">Nenhum dado climático disponível.</div>';ccSignature='';++ccToken;return}
@@ -2960,8 +2977,8 @@ async function renderCompactClimate(force=false){
       const label=(i===0&&m.key!=='rain'?'≤ ':i===ticks.length-1?'≥ ':'')+v;
       return '<div class="cc-swatch" title="'+m.name+': '+label+' '+m.unit+'"><i style="background:rgb('+ccColor(v,m).join(',')+')"></i><span>'+label+'</span></div>';
     }).join('')+'</div><div class="cc-legend-caption">'+ticks.length+' referências de cor · valores em '+m.unit+'</div></div>';
-  }).join('')+'<div class="cc-marker-legend"><span><i class="cc-dot"></i>Capital e valor do dia: POA Porto Alegre · FLOR Florianópolis · CTBA Curitiba</span><span><i class="cc-tri"></i>Cidade com o maior valor do dia (nome abaixo do mapa)</span></div>';
-  box.innerHTML=metas.map(m=>{const special=ccSpecialText(m),dayClass=ccDateClass(m);return '<article class="cc-day" data-iso="'+m.iso+'"><div class="cc-date '+dayClass+'" data-iso="'+m.iso+'" title="Abrir esta data no mapa grande">'+WDS[m.date.getDay()]+' · '+pad(m.date.getDate())+'/'+pad(m.date.getMonth()+1)+(special?'<span class="cc-special">'+special+'</span>':'')+'<small>'+(m.offset<0?'Histórico':m.offset===0?'Hoje':'Previsão')+' · clique para abrir no mapa grande</small></div>'+CC_METRICS.map(k=>'<figure class="cc-map" data-iso="'+m.iso+'" data-metric="'+k.key+'" title="Abrir '+k.name+' desta data no mapa grande"><figcaption>'+k.name+'</figcaption><canvas width="360" height="340" aria-label="'+k.name+' nos três estados em '+m.iso+'"></canvas><div class="cc-extreme"></div></figure>').join('')+'</article>'}).join('');box.scrollLeft=0;
+  }).join('')+'<div class="cc-marker-legend"><span><i class="cc-sym diamond"></i>CTBA Curitiba</span><span><i class="cc-sym square"></i>FLOR Florianópolis</span><span><i class="cc-dot"></i>POA Porto Alegre</span><span><i class="cc-tri"></i>Cidade com o maior valor do dia (nome abaixo do mapa)</span><span class="cc-marker-note">Os valores aparecem no canto de cada mapinha.</span></div>';
+  box.innerHTML=metas.map(m=>{const special=ccSpecialText(m),dayClass=ccDateClass(m);return '<article class="cc-day" data-iso="'+m.iso+'"><div class="cc-date '+dayClass+'" data-iso="'+m.iso+'" title="Abrir esta data no mapa grande">'+WDS[m.date.getDay()]+' · '+pad(m.date.getDate())+'/'+pad(m.date.getMonth()+1)+(special?'<span class="cc-special">'+special+'</span>':'')+'<small>'+(m.offset<0?'Histórico':m.offset===0?'Hoje':'Previsão')+' · clique para abrir no mapa grande</small></div>'+CC_METRICS.map(k=>'<figure class="cc-map" data-iso="'+m.iso+'" data-metric="'+k.key+'" title="Abrir '+k.name+' desta data no mapa grande"><figcaption>'+k.name+(k.key==='rain'?' (mm)':'')+'</figcaption><canvas width="360" height="340" aria-label="'+k.name+' nos três estados em '+m.iso+'"></canvas><div class="cc-values"></div><div class="cc-extreme"></div></figure>').join('')+'</article>'}).join('');box.scrollLeft=0;
   try{
     await loadStateGeometry();if(token!==ccToken)return;
     const bounds=mapBoundsFor(''),p=makeProjection(bounds,360,340,8);
